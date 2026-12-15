@@ -125,46 +125,68 @@ kbd{display:inline-block;min-width:28px;padding:0 7px;margin:1px;border-radius:7
 <div class="card" style="margin-top:12px"><h2>Đồ trong nhà</h2><div id="items"></div></div>
 <p class="note">Mỗi người chơi trên máy của mình: máy tính dùng WASD hoặc mũi tên; điện thoại xoay ngang, kéo bên trái để chạy, nút ở góc phải. Nếu phím không ăn, bấm chuột vào khung game một lần.</p>
 </main>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/mqtt.min.js"></script>
 <script>
 (function(){if(window.claude)return;
-const VOICE=(function(){let gp=()=>null,gc=()=>null,on=false,stream=null,out=null,au=null,btn=null,inc=false,bound=null;
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const ICE={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}};
+let VOICE_API=null;
+const VOICE=(function(){let api=()=>null,on=false,stream=null,out=null,au=null,btn=null,inc=false,bound=null;
  function ui(){if(!btn){btn=document.createElement('button');btn.id='micb';btn.type='button';
   btn.style.cssText='display:none;position:absolute;right:calc(118px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));z-index:6;min-height:40px;padding:4px 14px;border-radius:22px;border:3px solid #2d1b33;font:700 15px system-ui,sans-serif;box-shadow:0 3px 0 #0004;touch-action:manipulation';
   ['pointerdown','touchstart','mousedown'].forEach(ev=>btn.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
   btn.addEventListener('click',e=>{e.stopPropagation();toggle()});
   (document.querySelector('.stage')||document.body).appendChild(btn)}
-  const c=gc(),live=c&&c.open;btn.style.display=live?'block':'none';
+  const a=api(),live=!!(a&&a.peer()&&a.remoteId()&&a.live());btn.style.display=live?'block':'none';
   btn.style.background=on?'#5be37a':'#fff';btn.style.color='#2d1b33';
   btn.textContent=(on?'🎤 Mic đang bật':'🎤 Bật mic')+(inc?' · 🔊':'');}
  function play(s){if(!au){au=document.createElement('audio');au.autoplay=true;au.playsInline=true;document.body.appendChild(au)}au.srcObject=s;au.play().catch(()=>{});inc=true;ui()}
- function hook(){const p=gp();if(!p||bound===p)return;bound=p;
+ function hook(){const a=api(),p=a&&a.peer();if(!p||bound===p)return;bound=p;
   p.on('call',call=>{try{call.answer()}catch(e){}call.on('stream',play);const end=()=>{inc=false;if(au)au.srcObject=null;ui()};call.on('close',end);call.on('error',end)})}
- async function start(){const p=gp(),c=gc();if(!p||!c||!c.open)return;
+ async function start(){const a=api(),p=a&&a.peer(),rid=a&&a.remoteId();if(!p||!rid)return;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
   catch(e){btn.textContent='🎤 Không mở được mic';setTimeout(ui,2000);return}
-  out=p.call(c.peer,stream);on=true;ui();if(au)au.play().catch(()=>{})}
+  try{out=p.call(rid,stream)}catch(e){}on=true;ui();if(au)au.play().catch(()=>{})}
  function stop(){try{out&&out.close()}catch(e){}out=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;on=false;if(btn)ui()}
  function toggle(){on?stop():start()}
- setInterval(()=>{hook();const c=gc();if(on&&!(c&&c.open))stop();if(!(c&&c.open))inc=false;if(gp()||btn)ui()},500);
- return{bind(p,c){gp=p;gc=c},stop}})();
-
-function mk(){let peer=null,conn=null,me={},remote=null;
- const send=()=>{if(conn&&conn.open)try{conn.send(me)}catch(e){}};
+ setInterval(()=>{hook();const a=api();if(on&&!(a&&a.live()))stop();if(!(a&&a.live()))inc=false;if((a&&a.peer())||btn)ui()},500);
+ return{bind(f){api=f},stop}})();
+function mk(){let peer=null,conn=null,mqs=[],me={},remote=null,lastRemote=0,role='',code='',remotePid=null,retry=null,closed=false;
+ const topic=r=>'meodaichien/v2/'+code+'/'+r;
+ const send=()=>{me._pid=peer&&peer.id||null;if(conn&&conn.open){try{conn.send(me);return}catch(e){}}
+  const s=JSON.stringify(me);for(const m of mqs)if(m.connected)try{m.publish(topic(role==='host'?'h':'g'),s,{qos:0})}catch(e){}};
+ const recv=d=>{if(!d||typeof d!=='object')return;remote=d;lastRemote=Date.now();if(typeof d._pid==='string')remotePid=d._pid};
+ const live=()=>!!remote&&Date.now()-lastRemote<4000;
  const api={presence:async p=>{Object.assign(me,p);for(const k in me)if(me[k]===null)delete me[k];send()},
-  peers:()=>remote?[{peer:'remote',isMe:false,sameTab:false,presence:remote}]:[],
-  leave:async()=>{VOICE.stop();try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}remote=null;conn=null}};
- const wire=c=>{conn=c;c.on('open',send);c.on('data',d=>{if(d&&typeof d==='object')remote=d});c.on('close',()=>{if(conn===c){conn=null;remote=null}});c.on('error',()=>{})};
- api.connect=(role,code)=>new Promise((res,rej)=>{const id='meo-cat-game-'+code.toLowerCase();let done=false;
-  const fail=m=>{if(done)return;done=true;clearTimeout(to);try{peer.destroy()}catch(e){}rej(new Error(m))};
-  const to=setTimeout(()=>fail(role==='host'?'Không tạo được phòng, thử lại.':'Không tìm thấy phòng với mã này.'),15000);
-  peer=role==='host'?new Peer(id):new Peer();VOICE.bind(()=>peer,()=>conn);
-  peer.on('error',e=>{if(!done)fail(e.type==='unavailable-id'?'Mã phòng bị trùng, bấm Tạo phòng lại.':e.type==='peer-unavailable'?'Không tìm thấy phòng với mã này.':'Lỗi kết nối ('+e.type+').')});
-  peer.on('open',()=>{if(role==='host'){peer.on('connection',c=>{if(conn&&conn.open){try{c.close()}catch(e){}return}wire(c)});done=true;clearTimeout(to);res(api)}
-   else{const c=peer.connect(id,{serialization:'json'});wire(c);c.on('open',()=>{if(!done){done=true;clearTimeout(to);res(api)}})}});
+  peers:()=>live()?[{peer:'remote',isMe:false,sameTab:false,presence:remote}]:[],
+  leave:async()=>{closed=true;VOICE.stop();clearInterval(retry);try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}for(const m of mqs)try{m.end(true)}catch(e){}mqs=[];remote=null;conn=null}};
+ const wire=c=>{conn=c;c.on('open',send);c.on('data',recv);c.on('close',()=>{if(conn===c)conn=null});c.on('error',()=>{if(conn===c)conn=null})};
+ api.connect=(r,cd)=>new Promise((res,rej)=>{role=r;code=cd.toLowerCase();let done=false;
+  const ok=()=>{if(done)return;done=true;clearTimeout(to);res(api)};
+  const to=setTimeout(()=>{if(done)return;done=true;api.leave();rej(new Error('Không kết nối được mạng. Kiểm tra Internet rồi thử lại.'))},15000);
+  // relay through public MQTT brokers (works on any network)
+  if(window.mqtt)for(const url of BROKERS){try{const m=mqtt.connect(url,{clientId:'meo_'+Math.random().toString(36).slice(2,10),clean:true,reconnectPeriod:2000,connectTimeout:8000,keepalive:20});
+   m.on('connect',()=>{m.subscribe(topic(role==='host'?'g':'h'),{qos:0});ok()});
+   m.on('message',(t,buf)=>{if(conn&&conn.open)return;try{recv(JSON.parse(buf.toString()))}catch(e){}});
+   m.on('error',()=>{});mqs.push(m)}catch(e){}}
+  // direct WebRTC (faster when the network allows it; also used for the mic)
+  if(window.Peer){const hid='meo-cat-game-'+code;
+   const startPeer=id=>{peer=id?new Peer(id,ICE):new Peer(ICE);
+    peer.on('error',e=>{if(e&&e.type==='unavailable-id'&&role==='host'){try{peer.destroy()}catch(_){}startPeer(null)}});
+    peer.on('disconnected',()=>{if(!closed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},1000)});
+    peer.on('open',()=>{ok();
+     if(role==='host')peer.on('connection',c=>{if(conn&&conn.open){try{c.close()}catch(e){}return}wire(c)});
+     else{const tryConn=()=>{if(closed||(conn&&conn.open))return;try{wire(peer.connect(hid,{serialization:'json'}))}catch(e){}};tryConn();retry=setInterval(tryConn,6000)}})};
+   startPeer(role==='host'?hid:null)}
+  if(!window.mqtt&&!window.Peer){done=true;clearTimeout(to);rej(new Error('Không tải được phần kết nối, hãy tải lại trang.'))}
  });
+ api.peer=()=>peer&&!peer.destroyed&&peer.open?peer:null;
+ api.remoteId=()=>remotePid||(role==='guest'?'meo-cat-game-'+code:null);
+ api.live=live;
+ VOICE.bind(()=>api);
  return api}
-window.claude={use:async n=>n==='room'&&window.Peer?{connect:(r,c)=>mk().connect(r,c)}:null};
+window.claude={use:async n=>n==='room'&&(window.Peer||window.mqtt)?{connect:(r,c)=>mk().connect(r,c)}:null};
 })();
 </script>
 <script>
@@ -956,8 +978,8 @@ function inputFor(p){
  if(!NET)return localInput(p.k,tj[p.i]);
  if(p.i===0)return localInput(ALLK,tj[0]);
  const gi=NET.gin;if(!gi)return{mx:0,my:0};
- const S=NET.seen,o={mx:clamp(+gi.x||0,-100,100)/100,my:clamp(+gi.y||0,-100,100)/100,u:gi.u!==S.u&&S.u!==undefined,g:gi.g!==S.g&&S.g!==undefined,b:gi.b!==S.b&&S.b!==undefined,e:gi.e!==S.e&&S.e!==undefined,x:gi.x!==S.x&&S.x!==undefined,m:gi.m!==S.m&&S.m!==undefined?(+gi.mk||0):0};
- S.u=gi.u;S.g=gi.g;S.b=gi.b;S.e=gi.e;S.x=gi.x;S.m=gi.m;return o}
+ const S=NET.seen,o={mx:clamp(+gi.x||0,-100,100)/100,my:clamp(+gi.y||0,-100,100)/100,u:gi.u!==S.u&&S.u!==undefined,g:gi.g!==S.g&&S.g!==undefined,b:gi.b!==S.b&&S.b!==undefined,e:gi.e!==S.e&&S.e!==undefined,x:gi.f!==S.f&&S.f!==undefined,m:gi.m!==S.m&&S.m!==undefined?(+gi.mk||0):0};
+ S.u=gi.u;S.g=gi.g;S.b=gi.b;S.e=gi.e;S.f=gi.f;S.m=gi.m;return o}
 function peerOf(role){if(!NET||!NET.r)return null;try{return NET.r.peers().find(x=>!x.isMe&&x.presence&&x.presence.code===NET.code&&x.presence.role===role)||null}catch(e){return null}}
 const guestPeer=()=>peerOf('guest'),hostPeer=()=>peerOf('host');
 function cleanName(v,d){v=String(v||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,14);return v||d}
@@ -1028,7 +1050,7 @@ function guestTick(dt,now){
  if(st==='intro')cdT+=dt;
  for(const p of P){if(p.tx!==undefined){const k=Math.min(1,dt*18);p.x+=(p.tx-p.x)*k;p.y+=(p.ty-p.y)*k}if(p.moving)p.ph+=dt*16}
  const I=localInput(ALLK,tj[1]);if(I.u)gcnt.u++;if(I.g)gcnt.g++;if(I.b)gcnt.b++;if(I.e)gcnt.e++;if(I.x)gcnt.x++;if(I.m){gcnt.m++;gcnt.mk=I.m}if(st!=='over')gfc=0;
- if(now-lastSend>=50){lastSend=now;NET.r.presence({role:'guest',code:NET.code,g:{c:P[1].cat,n:P[1].name},in:{x:Math.round(I.mx*100),y:Math.round(I.my*100),u:gcnt.u,g:gcnt.g,b:gcnt.b,e:gcnt.e,x:gcnt.x,m:gcnt.m,mk:gcnt.mk,fc:gfc}}).catch(()=>{})}
+ if(now-lastSend>=50){lastSend=now;NET.r.presence({role:'guest',code:NET.code,g:{c:P[1].cat,n:P[1].name},in:{x:Math.round(I.mx*100),y:Math.round(I.my*100),u:gcnt.u,g:gcnt.g,b:gcnt.b,e:gcnt.e,f:gcnt.x,m:gcnt.m,mk:gcnt.mk,fc:gfc}}).catch(()=>{})}
  const hp=hostPeer(),s=hp&&hp.presence&&hp.presence.s;
  const lob=$('lob');if(lob)lob.textContent=hp?'Đã gặp chủ phòng. Chờ chủ phòng bấm Bắt đầu…':'Đang tìm chủ phòng… (kiểm tra lại mã)';
  if(s&&s.q!==NET.lastQ){NET.lastQ=s.q;lastSnapAt=now;applySnap(s)}
