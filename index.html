@@ -128,16 +128,37 @@ kbd{display:inline-block;min-width:28px;padding:0 7px;margin:1px;border-radius:7
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 (function(){if(window.claude)return;
+const VOICE=(function(){let gp=()=>null,gc=()=>null,on=false,stream=null,out=null,au=null,btn=null,inc=false,bound=null;
+ function ui(){if(!btn){btn=document.createElement('button');btn.id='micb';btn.type='button';
+  btn.style.cssText='display:none;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;min-height:44px;padding:6px 16px;border-radius:22px;border:3px solid #2d1b33;font:700 16px system-ui,sans-serif;box-shadow:0 3px 0 #0004;touch-action:manipulation';
+  ['pointerdown','touchstart','mousedown'].forEach(ev=>btn.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  btn.addEventListener('click',e=>{e.stopPropagation();toggle()});
+  (document.querySelector('.stage')||document.body).appendChild(btn)}
+  const c=gc(),live=c&&c.open;btn.style.display=live?'block':'none';
+  btn.style.background=on?'#5be37a':'#fff';btn.style.color='#2d1b33';
+  btn.textContent=(on?'🎤 Mic đang bật':'🎤 Bật mic')+(inc?' · 🔊':'');}
+ function play(s){if(!au){au=document.createElement('audio');au.autoplay=true;au.playsInline=true;document.body.appendChild(au)}au.srcObject=s;au.play().catch(()=>{});inc=true;ui()}
+ function hook(){const p=gp();if(!p||bound===p)return;bound=p;
+  p.on('call',call=>{try{call.answer()}catch(e){}call.on('stream',play);const end=()=>{inc=false;if(au)au.srcObject=null;ui()};call.on('close',end);call.on('error',end)})}
+ async function start(){const p=gp(),c=gc();if(!p||!c||!c.open)return;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  catch(e){btn.textContent='🎤 Không mở được mic';setTimeout(ui,2000);return}
+  out=p.call(c.peer,stream);on=true;ui();if(au)au.play().catch(()=>{})}
+ function stop(){try{out&&out.close()}catch(e){}out=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;on=false;if(btn)ui()}
+ function toggle(){on?stop():start()}
+ setInterval(()=>{hook();const c=gc();if(on&&!(c&&c.open))stop();if(!(c&&c.open))inc=false;if(gp()||btn)ui()},500);
+ return{bind(p,c){gp=p;gc=c},stop}})();
+
 function mk(){let peer=null,conn=null,me={},remote=null;
  const send=()=>{if(conn&&conn.open)try{conn.send(me)}catch(e){}};
  const api={presence:async p=>{Object.assign(me,p);for(const k in me)if(me[k]===null)delete me[k];send()},
   peers:()=>remote?[{peer:'remote',isMe:false,sameTab:false,presence:remote}]:[],
-  leave:async()=>{try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}remote=null;conn=null}};
+  leave:async()=>{VOICE.stop();try{conn&&conn.close()}catch(e){}try{peer&&peer.destroy()}catch(e){}remote=null;conn=null}};
  const wire=c=>{conn=c;c.on('open',send);c.on('data',d=>{if(d&&typeof d==='object')remote=d});c.on('close',()=>{if(conn===c){conn=null;remote=null}});c.on('error',()=>{})};
  api.connect=(role,code)=>new Promise((res,rej)=>{const id='meo-cat-game-'+code.toLowerCase();let done=false;
   const fail=m=>{if(done)return;done=true;clearTimeout(to);try{peer.destroy()}catch(e){}rej(new Error(m))};
   const to=setTimeout(()=>fail(role==='host'?'Không tạo được phòng, thử lại.':'Không tìm thấy phòng với mã này.'),15000);
-  peer=role==='host'?new Peer(id):new Peer();
+  peer=role==='host'?new Peer(id):new Peer();VOICE.bind(()=>peer,()=>conn);
   peer.on('error',e=>{if(!done)fail(e.type==='unavailable-id'?'Mã phòng bị trùng, bấm Tạo phòng lại.':e.type==='peer-unavailable'?'Không tìm thấy phòng với mã này.':'Lỗi kết nối ('+e.type+').')});
   peer.on('open',()=>{if(role==='host'){peer.on('connection',c=>{if(conn&&conn.open){try{c.close()}catch(e){}return}wire(c)});done=true;clearTimeout(to);res(api)}
    else{const c=peer.connect(id,{serialization:'json'});wire(c);c.on('open',()=>{if(!done){done=true;clearTimeout(to);res(api)}})}});
