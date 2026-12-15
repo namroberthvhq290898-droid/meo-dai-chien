@@ -41,7 +41,7 @@ h2{font-size:22px;margin:0 0 6px;line-height:1.2}
 #cv{display:block;width:100%;height:100%}
 #ov{position:absolute;inset:0;display:grid;place-items:safe center;background:#2d1b33d9;color:#fff;text-align:center;padding:16px;overflow:auto}
 #ov[hidden]{display:none}
-.names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:4px 0 10px;text-align:left}.pk{display:grid;gap:6px;align-content:start}.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.cp{display:grid;justify-items:center;padding:2px 0 4px;border-radius:12px;background:#ffffff1f;box-shadow:none;border:3px solid transparent;min-height:44px;font-size:12px;font-weight:700;color:#fff;line-height:1.1}.cp canvas{width:48px;height:48px}.touch .roster{grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:4px}.touch .cp canvas{width:38px;height:38px}.touch .cp{font-size:11px}.touch #ov h2{font-size:26px}.cp.on{background:#ffffff40}.n0 .cp.on{border-color:#ff6fae}.n1 .cp.on{border-color:#3aa0ff}.cp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 2px}.names label{display:grid;gap:2px;font-weight:700;font-size:15px}.names input{font:700 17px 'Baloo 2',sans-serif;padding:6px 12px;border-radius:12px;border:3px solid;min-height:44px;width:100%;background:#fff;color:#2d1b33}.n0 input{border-color:#ff6fae}.n1 input{border-color:#3aa0ff}.names input:focus-visible{outline:3px solid #ffd84d}
+.names.one{grid-template-columns:minmax(0,1fr);max-width:760px;margin-left:auto;margin-right:auto}.gh{font-weight:800;margin-top:4px}.cp.taken{opacity:.3;pointer-events:none}.cp.taken span::after{content:' (bạn kia)'}.names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:4px 0 10px;text-align:left}.pk{display:grid;gap:6px;align-content:start}.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.cp{display:grid;justify-items:center;padding:2px 0 4px;border-radius:12px;background:#ffffff1f;box-shadow:none;border:3px solid transparent;min-height:44px;font-size:12px;font-weight:700;color:#fff;line-height:1.1}.cp canvas{width:48px;height:48px}.touch .roster{grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:4px}.touch .cp canvas{width:38px;height:38px}.touch .cp{font-size:11px}.touch #ov h2{font-size:26px}.cp.on{background:#ffffff40}.n0 .cp.on{border-color:#ff6fae}.n1 .cp.on{border-color:#3aa0ff}.cp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 2px}.names label{display:grid;gap:2px;font-weight:700;font-size:15px}.names input{font:700 17px 'Baloo 2',sans-serif;padding:6px 12px;border-radius:12px;border:3px solid;min-height:44px;width:100%;background:#fff;color:#2d1b33}.n0 input{border-color:#ff6fae}.n1 input{border-color:#3aa0ff}.names input:focus-visible{outline:3px solid #ffd84d}
 #ov.low{place-items:end center;background:linear-gradient(transparent 50%,#2d1b33e6)}#ov.low h2{font-size:clamp(24px,4vw,40px)}#ov.low p{margin-bottom:8px}
 #ov .bx{max-width:900px;width:100%}
 #ov h2{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0 0 8px}
@@ -122,7 +122,7 @@ kbd{display:inline-block;min-width:28px;padding:0 7px;margin:1px;border-radius:7
     <p>Thắng 2 hiệp là vô địch. <kbd>P</kbd> tạm dừng · <kbd>M</kbd> tắt tiếng · <kbd>Space</kbd> bắt đầu</p></div>
 </div>
 <div class="card" style="margin-top:12px"><h2>Đồ trong nhà</h2><div id="items"></div></div>
-<p class="note">Máy tính: hai người chung bàn phím. Điện thoại: xoay ngang, mỗi người một nửa màn hình. Nếu phím không ăn, bấm chuột vào khung game một lần.</p>
+<p class="note">Mỗi người chơi trên máy của mình: máy tính dùng WASD hoặc mũi tên; điện thoại xoay ngang, kéo bên trái để chạy, nút ở góc phải. Nếu phím không ăn, bấm chuột vào khung game một lần.</p>
 </main>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
@@ -463,7 +463,7 @@ const CATS=[
 const P=[0,1].map(i=>({i,name:i?'Mèo Xanh':'Mèo Hồng',r:18,k:KEYS[i]}));
 const MALE=['xanh','bacha','mun','nang','xamtro','socola','man'];CATS.forEach(c=>c.side=MALE.includes(c.id)?1:0);
 const SIDE=i=>CATS.filter(c=>c.side===i);
-function setCat(i,id,keepName){const c=CATS.find(c=>c.id===id&&c.side===i)||SIDE(i)[0];const p=P[i],old=p.cat;
+function setCat(i,id,keepName){const c=CATS.find(c=>c.id===id)||SIDE(i)[0];const p=P[i],old=p.cat;
  Object.assign(p,{cat:c.id,col:c.col,dk:c.dk,pat:c.pat,acc:c.acc||null,ac:c.ac||null,eye:c.eye||null});paintCols();
  if(!keepName&&(!p.name||!old||p.name===(CATS.find(x=>x.id===old)||{}).name))setName(i,c.name);
  try{localStorage.setItem('catpick'+i,c.id)}catch(e){}}
@@ -626,7 +626,9 @@ function hud(force){
 const ov=$('ov'),ovb=$('ovb');
 function showOv(){
  let h='';
- if(st==='menu')h='<h2>Chọn mèo</h2><div class="names">'+(NET?[ME()]:[0,1]).map(i=>'<div class="pk n'+i+'"><label>'+(NET?(i?'Bạn chơi mèo đực':'Bạn chơi mèo cái'):(i?'Người chơi 2 · mèo đực':'Người chơi 1 · mèo cái'))+' · đặt tên<input id="in'+i+'" maxlength="14" autocomplete="off"></label><div class="roster">'+SIDE(i).map(c=>'<button class="cp'+(P[i].cat===c.id?' on':'')+'" data-p="'+i+'" data-c="'+c.id+'" title="'+c.name+'"><canvas width="96" height="96"></canvas><span>'+c.name+'</span></button>').join('')+'</div></div>').join('')+'</div>'+menuTail();
+ if(st==='menu'&&!NET)h='<h2>Mèo Đại Chiến</h2><p>Mỗi người chơi trên một máy. Một người tạo phòng, người kia nhập mã để vào.</p>'+menuTail();
+ else if(st==='menu'){const i=ME(),grp=(t,sd)=>'<div class="gh">'+t+'</div><div class="roster">'+SIDE(sd).map(c=>'<button class="cp'+(P[i].cat===c.id?' on':'')+'" data-p="'+i+'" data-c="'+c.id+'" title="'+c.name+'"><canvas width="96" height="96"></canvas><span>'+c.name+'</span></button>').join('')+'</div>';
+  h='<h2>Chọn mèo của bạn</h2><div class="names one"><div class="pk n'+i+'"><label>Đặt tên mèo<input id="in'+i+'" maxlength="14" autocomplete="off"></label>'+grp('♀ Mèo cái (nữ)',0)+grp('♂ Mèo đực (nam)',1)+'</div></div>'+menuTail()}
  else if(st==='round')h='<h2>'+esc(P[lastW].name)+' thắng hiệp '+roundNo+'!</h2><p>Tỉ số '+score[0]+' – '+score[1]+'</p>'+(isGuest()?'<p>Chờ chủ phòng bấm sang hiệp tiếp…</p>':'<button id="go">Hiệp tiếp'+(TOUCH?'':' (Space)')+'</button>');
  else if(st==='over')h='<h2>'+esc(P[lastW].name)+' vô địch!</h2><p>Tỉ số chung cuộc '+score[0]+' – '+score[1]+'</p>'+(isGuest()?'<p>Chờ chủ phòng bấm chơi lại…</p>':'<button id="go">Chơi lại'+(TOUCH?'':' (Space)')+'</button>')+(NET?' <button id="quit" class="ghost">Rời phòng</button>':'');
  else if(st==='paused')h='<h2>Tạm dừng</h2>'+(netMsg?'<p>'+esc(netMsg)+'</p>':'')+(isGuest()?'<p>Chờ chủ phòng chơi tiếp…</p>':'<p>Nhấn P hoặc nút dưới để chơi tiếp.</p><button id="go">Chơi tiếp</button>')+(NET?' <button id="quit" class="ghost">Rời phòng</button>':'');
@@ -637,14 +639,19 @@ function hideOv(){ov.hidden=true}
 function initPicker(){
  for(const b of ovb.querySelectorAll('.cp')){const c=CATS.find(x=>x.id===b.dataset.c);const g=b.querySelector('canvas').getContext('2d');g.setTransform(1.75,0,0,1.75,48,62);
   drawCat(g,{preview:1,x:0,y:0,a:PI/2,i:0,col:c.col,dk:c.dk,pat:c.pat,acc:c.acc,ac:c.ac,eye:c.eye,hp:10,en:0,fl:0,ph:0,inv:0,stun:0,br:0,bc:0,guard:0,sw:0,scr:0,spin:0,slow:0,boost:0,name:''});
-  b.addEventListener('click',()=>{const i=+b.dataset.p;setCat(i,c.id);for(const x of ovb.querySelectorAll('.cp[data-p="'+i+'"]'))x.classList.toggle('on',x===b);const el=$('in'+i);if(el)el.value=P[i].name})}}
-function cyclePick(i,d){const L=SIDE(i),k=L.findIndex(c=>c.id===P[i].cat);const b=ovb.querySelector('.cp[data-p="'+i+'"][data-c="'+L[(k+d+L.length)%L.length].id+'"]');if(b){b.click();b.scrollIntoView({block:'nearest',inline:'nearest'})}}
+  b.addEventListener('click',()=>{const i=+b.dataset.p;if(NET&&P[1-i].cat===c.id)return;setCat(i,c.id);for(const x of ovb.querySelectorAll('.cp[data-p="'+i+'"]'))x.classList.toggle('on',x===b);const el=$('in'+i);if(el)el.value=P[i].name})}}
+function markTaken(){if(st!=='menu'||!NET||ov.hidden)return;const i=ME(),o=P[1-i].cat;const opp=NET.role==='host'?!!guestPeer():!!hostPeer();
+ for(const b of ovb.querySelectorAll('.cp'))b.classList.toggle('taken',opp&&b.dataset.c===o);
+ if(opp&&P[i].cat===o){const f=CATS.find(c=>c.id!==o&&SIDE(CATS.find(x=>x.id===P[i].cat).side).includes(c))||CATS.find(c=>c.id!==o);const b=ovb.querySelector('.cp[data-c="'+f.id+'"]');if(b){P[1-i].cat=o;setCat(i,f.id);for(const x of ovb.querySelectorAll('.cp'))x.classList.toggle('on',x===b);const el=$('in'+i);if(el)el.value=P[i].name}}}
+setInterval(markTaken,300);
+function cyclePick(i,d){const o=P[1-i].cat,L=CATS.filter(c=>c.id!==o||c.id===P[i].cat),k=L.findIndex(c=>c.id===P[i].cat);const b=ovb.querySelector('.cp[data-p="'+i+'"][data-c="'+L[(k+d+L.length)%L.length].id+'"]');if(b){b.click();b.scrollIntoView({block:'nearest',inline:'nearest'})}}
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function setName(i,v){v=v.trim().slice(0,14)||(i?'Mèo Xanh':'Mèo Hồng');P[i].name=v;$('nm'+i).textContent=v;try{localStorage.setItem('catname'+i,v)}catch(e){}}
 for(const i of[0,1]){let v=null,c=null;try{v=localStorage.getItem('catname'+i);c=localStorage.getItem('catpick'+i)}catch(e){}setCat(i,c||(i?'xanh':'hong'),true);setName(i,v||P[i].name)}
 function advance(){initAudio();cv.focus();if(TOUCH&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});
  if(isGuest())return;
  if(st==='menu'&&NET){if(!guestPeer())return;newMatch();return}
+ if(st==='menu'&&!NET)return;
  if(st==='menu'||st==='over')newMatch();
  else if(st==='round'){roundNo++;startRound()}
  else if(st==='paused'){st=prevSt;hideOv()}}
@@ -872,12 +879,10 @@ function inputFor(p){
 function peerOf(role){if(!NET||!NET.r)return null;try{return NET.r.peers().find(x=>!x.isMe&&x.presence&&x.presence.code===NET.code&&x.presence.role===role)||null}catch(e){return null}}
 const guestPeer=()=>peerOf('guest'),hostPeer=()=>peerOf('host');
 function cleanName(v,d){v=String(v||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,14);return v||d}
-function applyLook(p,id){const c=CATS.find(c=>c.id===id&&c.side===p.i)||SIDE(p.i)[0];Object.assign(p,{cat:c.id,col:c.col,dk:c.dk,pat:c.pat,acc:c.acc||null,ac:c.ac||null,eye:c.eye||null});paintCols()}
+function applyLook(p,id){const c=CATS.find(c=>c.id===id)||SIDE(p.i)[0];Object.assign(p,{cat:c.id,col:c.col,dk:c.dk,pat:c.pat,acc:c.acc||null,ac:c.ac||null,eye:c.eye||null});paintCols()}
 function paintCols(){const r=document.documentElement.style,mx=h=>'#'+[1,3,5].map(k=>Math.round(parseInt(h.substr(k,2),16)*.7+[58,36,64][(k-1)/2]*.3).toString(16).padStart(2,'0')).join('');P.forEach((p,i)=>{if(p&&p.dk)r.setProperty('--c'+i,mx(p.dk));if(p&&p.col)r.setProperty('--l'+i,p.col)})}
 function menuTail(){
- if(!NET){const ctl=TOUCH?'Chơi chung 1 máy: người 1 nửa trái, người 2 nửa phải.':'Chung 1 máy · Người 1: WASD, F ném, G đỡ, R tốc · Người 2: mũi tên, / ném, . đỡ, , tốc';
-  return '<p>'+ctl+'</p><button id="go">Chơi chung 1 máy'+(TOUCH?'':' (Space)')+'</button>'+
-  '<div class="online"><b>Chơi online trên 2 máy</b>'+(RM?'<div class="row"><button id="mk">Tạo phòng</button><span>hoặc</span><input id="cj" maxlength="4" placeholder="MÃ" autocomplete="off"><button id="jn">Vào phòng</button></div><div class="small" id="nerr">Người tạo phòng chơi mèo cái, người vào phòng chơi mèo đực.</div>':'<div class="small">Chưa kết nối được. Trên claude.ai, hai người cần đăng nhập tài khoản Claude; với bản web, hãy tải lại trang.</div>')+'</div>'}
+ if(!NET)return '<div class="online">'+(RM?'<div class="row"><button id="mk">Tạo phòng</button><span>hoặc</span><input id="cj" maxlength="4" placeholder="MÃ" autocomplete="off"><button id="jn">Vào phòng</button></div><div class="small" id="nerr">Tạo phòng xong bạn sẽ chọn mèo, rồi gửi mã cho bạn kia.</div>':'<div class="small">Chưa kết nối được. Trên claude.ai, hai người cần đăng nhập tài khoản Claude; với bản web, hãy tải lại trang.</div>')+'</div>';
  const ctl=TOUCH?'Kéo bên trái để chạy, nút Ném, Đỡ, Ăn, Tốc ở góc phải.':'Chạy: WASD hoặc mũi tên · Ném: F hoặc / · Đỡ: G hoặc . · Ăn: E hoặc ; · Tốc: R hoặc ,';
  if(NET.role==='host')return '<div class="online"><span class="small">Mã phòng, gửi cho bạn kia</span><span class="code">'+NET.code+'</span><span id="lob" class="small">Đang chờ bạn vào phòng…</span></div><p class="small">'+ctl+'</p><button id="go" disabled>Bắt đầu</button> <button id="quit" class="ghost">Huỷ phòng</button>';
  return '<div class="online"><span class="small">Đã vào phòng</span><span class="code">'+NET.code+'</span><span id="lob" class="small">Đang tìm chủ phòng…</span></div><p class="small">'+ctl+'</p><button id="quit" class="ghost">Rời phòng</button>';
