@@ -1,0 +1,15 @@
+{
+  "name": "Mèo Đại Chiến",
+  "short_name": "Mèo Đại Chiến",
+  "description": "Game 2 người: mèo đuổi đánh nhau bằng đồ trong nhà",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#ffd84d",
+  "theme_color": "#ffd84d",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
