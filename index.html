@@ -728,12 +728,13 @@ function showOv(){
  else if(st==='menu'){const i=ME(),grp=(t,sd)=>'<div class="gh">'+t+'</div><div class="roster">'+SIDE(sd).map(c=>'<button class="cp'+(P[i].cat===c.id?' on':'')+'" data-p="'+i+'" data-c="'+c.id+'" title="'+c.name+'"><canvas width="96" height="96"></canvas><span>'+c.name+'</span></button>').join('')+'</div>';
   h='<h2>Chọn mèo của bạn</h2><div class="names one"><div class="pk n'+i+'"><label>Đặt tên mèo<input id="in'+i+'" maxlength="14" autocomplete="off"></label>'+grp('♀ Mèo cái (nữ)',0)+grp('♂ Mèo đực (nam)',1)+'</div></div>'+(NET.role==='host'?'<div class="gh">Chọn bản đồ</div><div class="maps">'+Object.keys(MAPS).map(id=>'<button class="mp'+(mapId===id?' on':'')+'" data-m="'+id+'">'+MAPS[id].e+' '+MAPS[id].n+'</button>').join('')+'</div>':'<p class="small" id="mapl">Bản đồ: '+MAPS[mapId].e+' '+MAPS[mapId].n+' (chủ phòng chọn)</p>')+menuTail()}
  else if(st==='round')h='<h2>'+esc(P[lastW].name)+' thắng hiệp '+roundNo+'!</h2><p>Tỉ số '+score[0]+' – '+score[1]+'</p>'+(isGuest()?'<p>Chờ chủ phòng bấm sang hiệp tiếp…</p>':'<button id="go">Hiệp tiếp'+(TOUCH?'':' (Space)')+'</button>');
- else if(st==='over'){const me=NET?ME():lastW,V=P[lastW],L=P[1-lastW];
+ else if(st==='over'){const me=(NET||PRAC)?ME():lastW,V=P[lastW],L=P[1-lastW];
   h='<h2>'+esc(V.name)+' vô địch!</h2><p>Tỉ số chung cuộc '+score[0]+' – '+score[1]+'</p><div class="endb">';
+  if(PRAC&&!endC&&lastW===1)setTimeout(()=>setEnd(Math.random()<.5?1:2),1600);
   if(!endC)h+=me===lastW?'<p>Bạn muốn làm gì với '+esc(L.name)+'?</p><button id="fg">💕 Tha thứ</button> <button id="tz">😜 Trêu tiếp</button>':'<p>Chờ '+esc(V.name)+' quyết định số phận của bạn… 😰</p>';
   else h+='<p>'+(endC===1?esc(V.name)+' đã tha thứ cho '+esc(L.name)+' 💕':esc(V.name)+' vẫn trêu '+esc(L.name)+' 😜')+'</p>';
-  h+='</div>'+(isGuest()?'<p class="small">Chờ chủ phòng bấm chơi lại…</p>':'<button id="go" class="ghost">Chơi lại'+(TOUCH?'':' (Space)')+'</button>')+(NET?' <button id="quit" class="ghost">Rời phòng</button>':'')}
- else if(st==='paused')h='<h2>Tạm dừng</h2>'+(netMsg?'<p>'+esc(netMsg)+'</p>':'')+(isGuest()?'<p>Chờ chủ phòng chơi tiếp…</p>':'<p>Nhấn P hoặc nút dưới để chơi tiếp.</p><button id="go">Chơi tiếp</button>')+(NET?' <button id="quit" class="ghost">Rời phòng</button>':'');
+  h+='</div>'+(isGuest()?'<p class="small">Chờ chủ phòng bấm chơi lại…</p>':'<button id="go" class="ghost">Chơi lại'+(TOUCH?'':' (Space)')+'</button>')+(NET||PRAC?' <button id="quit" class="ghost">'+(PRAC?'Thoát':'Rời phòng')+'</button>':'')}
+ else if(st==='paused')h='<h2>Tạm dừng</h2>'+(netMsg?'<p>'+esc(netMsg)+'</p>':'')+(isGuest()?'<p>Chờ chủ phòng chơi tiếp…</p>':'<p>Nhấn P hoặc nút dưới để chơi tiếp.</p><button id="go">Chơi tiếp</button>')+(NET||PRAC?' <button id="quit" class="ghost">'+(PRAC?'Thoát':'Rời phòng')+'</button>':'');
  else if(st==='lost')h='<h2>Mất kết nối</h2><p>'+esc(netMsg||'Không thấy máy bên kia nữa.')+'</p><button id="quit">Về màn đầu</button>';
  ovb.innerHTML=h;if(st==='menu')initPicker();for(const i of[0,1]){const el=$('in'+i);if(el){el.value=P[i].name;el.addEventListener('input',()=>setName(i,el.value))}}ov.classList.toggle('low',st==='round'||st==='over');ov.hidden=false;{const go=$('go');if(go)go.addEventListener('click',advance)}{const a=$('fg'),b=$('tz');if(a)a.addEventListener('click',()=>chooseEnd(1));if(b)b.addEventListener('click',()=>chooseEnd(2))}bindNetButtons();for(const b of ovb.querySelectorAll('.mp'))b.addEventListener('click',()=>{rebuildMap(b.dataset.m);try{localStorage.setItem('mapPick',mapId)}catch(e){}P.forEach(resetP);items=[];for(const x of ovb.querySelectorAll('.mp'))x.classList.toggle('on',x===b)});hud(true);
 }
@@ -815,7 +816,7 @@ if(TOUCH){
   b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();if(!down.has(c))pressed.add(c);down.add(c);b.classList.add('on')});
   const up=e=>{down.delete(c);b.classList.remove('on')};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)}
  $('pz').addEventListener('pointerdown',e=>{e.stopPropagation();if(!isGuest()&&(st==='play'||st==='count')){prevSt=st;st='paused';showOv()}});
- tl.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();const L=toLocal(e);if(NET&&L.x>tl.clientWidth*.6)return;const i=NET?ME():L.x<tl.clientWidth/2?0:1,j=tj[i];if(j.on)return;
+ tl.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();const L=toLocal(e);if((NET||PRAC)&&L.x>tl.clientWidth*.6)return;const i=(NET||PRAC)?ME():L.x<tl.clientWidth/2?0:1,j=tj[i];if(j.on)return;
   const rp=restPos(i);let ox=L.x,oy=L.y;if(Math.hypot(L.x-rp[0],L.y-rp[1])<150){ox=rp[0];oy=rp[1]}
   Object.assign(j,{on:1,id:e.pointerId,ox,oy,x:0,y:0});const el=$('j'+i);el.classList.remove('rest');el.style.display='block';el.style.left=ox+'px';el.style.top=oy+'px';el.firstChild.style.transform='';moveJoy(j,i,L);try{tl.setPointerCapture(e.pointerId)}catch(_){}});
  tl.addEventListener('pointermove',e=>{for(let i=0;i<2;i++){const j=tj[i];if(!j.on||j.id!==e.pointerId)continue;moveJoy(j,i,toLocal(e))}});
@@ -824,9 +825,9 @@ if(TOUCH){
  addEventListener('resize',()=>setTimeout(restJoy,50));setInterval(restJoy,700);
 }
 function moveJoy(j,i,L){let dx=L.x-j.ox,dy=L.y-j.oy;const d=Math.hypot(dx,dy),mx=50;if(d>mx){dx*=mx/d;dy*=mx/d}j.x=dx/mx;j.y=dy/mx;$('j'+i).firstChild.style.transform='translate('+dx+'px,'+dy+'px)'}
-function restPos(i){const tl=$('tl'),w=tl.clientWidth,h=tl.clientHeight;return NET?[Math.max(120,w*.15),h-125]:[i?w-Math.max(250,w*.26):Math.max(250,w*.26),h-130]}
+function restPos(i){const tl=$('tl'),w=tl.clientWidth,h=tl.clientHeight;return (NET||PRAC)?[Math.max(120,w*.15),h-125]:[i?w-Math.max(250,w*.26):Math.max(250,w*.26),h-130]}
 function restJoy(){if(!TOUCH)return;const tl=$('tl'),w=tl.clientWidth,h=tl.clientHeight,show=st==='play'||st==='count'||st==='paused';
- for(let i=0;i<2;i++){if(tj[i].on)continue;const el=$('j'+i);const mine=NET?ME()===i:true;
+ for(let i=0;i<2;i++){if(tj[i].on)continue;const el=$('j'+i);const mine=(NET||PRAC)?ME()===i:true;
   if(!show||!mine||!w){el.style.display='none';continue}
   const[x,y]=restPos(i);
   el.classList.add('rest');el.style.display='block';el.style.left=x+'px';el.style.top=y+'px';el.firstChild.style.transform=''}}
@@ -976,6 +977,7 @@ function cues(){
 return{DUR,draw(ctx,time,a,b){g=ctx;if(time<t-.5)fired={};t=time;PINK=a;BLUE=b;cues();draw()}};
 })();
 /* ---------- online (two devices) ---------- */
+let PRAC=false,botS={t:0,mx:0,my:0,cd:1};
 let RM=null,NET=null,netMsg='',fxLog=[],fxId=0,lastSend=0,hostSeen=0,lastSnapAt=0;
 const CODECH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const ME=()=>NET?(NET.role==='host'?0:1):0;
@@ -984,6 +986,7 @@ const ALLK={};for(const f of['u','d','l','r','use','drop','boost','eat','fart','
 function logFx(f){if(!NET||NET.role!=='host')return;f.i=++fxId;fxLog.push(f);if(fxLog.length>14)fxLog.shift()}
 function localInput(k,j){let mx=0,my=0;if(kd(k.l))mx--;if(kd(k.r))mx++;if(kd(k.u))my--;if(kd(k.d))my++;if(j.on&&Math.hypot(j.x,j.y)>.25){mx=j.x;my=j.y}return{mx,my,u:kp(k.use),g:kp(k.drop),b:kp(k.boost),e:kp(k.eat),x:kp(k.fart),m:kp(k.e1)?1:kp(k.e2)?2:kp(k.e3)?3:0}}
 function inputFor(p){
+ if(PRAC)return p.i===0?localInput(ALLK,tj[0]):botInput(p);
  if(!NET)return localInput(p.k,tj[p.i]);
  if(p.i===0)return localInput(ALLK,tj[0]);
  const gi=NET.gin;if(!gi)return{mx:0,my:0};
@@ -995,13 +998,13 @@ function cleanName(v,d){v=String(v||'').replace(/[\u0000-\u001f]/g,'').trim().sl
 function applyLook(p,id){const c=CATS.find(c=>c.id===id)||SIDE(p.i)[0];Object.assign(p,{cat:c.id,col:c.col,dk:c.dk,pat:c.pat,acc:c.acc||null,ac:c.ac||null,eye:c.eye||null});paintCols()}
 function paintCols(){const r=document.documentElement.style,mx=h=>'#'+[1,3,5].map(k=>Math.round(parseInt(h.substr(k,2),16)*.7+[58,36,64][(k-1)/2]*.3).toString(16).padStart(2,'0')).join('');P.forEach((p,i)=>{if(p&&p.dk)r.setProperty('--c'+i,mx(p.dk));if(p&&p.col)r.setProperty('--l'+i,p.col)})}
 function menuTail(){
- if(!NET)return '<div class="online">'+(RM?'<div class="row"><button id="mk">Tạo phòng</button><span>hoặc</span><input id="cj" maxlength="4" placeholder="MÃ" autocomplete="off"><button id="jn">Vào phòng</button></div><div class="small" id="nerr">Tạo phòng xong bạn sẽ chọn mèo, rồi gửi mã cho bạn kia.</div>':'<div class="small">Chưa kết nối được. Trên claude.ai, hai người cần đăng nhập tài khoản Claude; với bản web, hãy tải lại trang.</div>')+'</div>';
+ if(!NET)return '<div class="online"><button id="pr">🎮 Chơi thử với máy</button><div class="small">Tập nút điều khiển một mình, không cần mạng.</div></div><div class="online">'+(RM?'<div class="row"><button id="mk">Tạo phòng</button><span>hoặc</span><input id="cj" maxlength="4" placeholder="MÃ" autocomplete="off"><button id="jn">Vào phòng</button></div><div class="small" id="nerr">Tạo phòng xong bạn sẽ chọn mèo, rồi gửi mã cho bạn kia.</div>':'<div class="small">Chưa kết nối được. Trên claude.ai, hai người cần đăng nhập tài khoản Claude; với bản web, hãy tải lại trang.</div>')+'</div>';
  const ctl=TOUCH?'Kéo bên trái để chạy. Góc phải: Ném, Đỡ, Ăn, Tốc, Xì hơi. Góc trái trên: thả biểu cảm.':'Chạy: WASD hoặc mũi tên · Ném: F hoặc / · Đỡ: G hoặc . · Ăn: E · Tốc: R · Xì hơi: Q · Biểu cảm: 1 2 3';
  if(NET.role==='host')return '<div class="online"><span class="small">Mã phòng, gửi cho bạn kia</span><span class="code">'+NET.code+'</span><span id="lob" class="small">Đang chờ bạn vào phòng…</span></div><p class="small">'+ctl+'</p><button id="go" disabled>Bắt đầu</button> <button id="quit" class="ghost">Huỷ phòng</button>';
  return '<div class="online"><span class="small">Đã vào phòng</span><span class="code">'+NET.code+'</span><span id="lob" class="small">Đang tìm chủ phòng…</span></div><p class="small">'+ctl+'</p><button id="quit" class="ghost">Rời phòng</button>';
 }
 function bindNetButtons(){
- const mk=$('mk'),jn=$('jn'),cj=$('cj'),q=$('quit');
+ const mk=$('mk'),jn=$('jn'),cj=$('cj'),q=$('quit'),pr=$('pr');if(pr)pr.addEventListener('click',startPractice);
  if(mk)mk.addEventListener('click',()=>openRoom('host'));
  if(jn)jn.addEventListener('click',()=>openRoom('guest',cj.value));
  if(cj)cj.addEventListener('keydown',e=>{if(e.key==='Enter')openRoom('guest',cj.value)});
@@ -1019,7 +1022,39 @@ async function openRoom(role,code){
  try{await r.presence({role,code,s:null,g:null,in:null})}catch(e){}
  st='menu';showOv();
 }
+function startPractice(){initAudio();PRAC=true;document.documentElement.classList.add('net0');const o=CATS.filter(c=>c.id!==P[0].cat&&c.side!==CATS.find(x=>x.id===P[0].cat).side);setCat(1,o[Math.floor(Math.random()*o.length)].id,true);P[1].name='Máy 🤖';$('nm1').textContent=P[1].name;botS={t:0,mx:0,my:0,cd:1.5};
+ if(TOUCH&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{});newMatch()}
+let navG=null,navMap='';
+function navGrid(){if(navG&&navMap===mapId)return navG;const C=40,cw=Math.ceil(W/C),ch=Math.ceil(H/C),f=new Uint8Array(cw*ch);for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)f[y*cw+x]=overlapsSolid(x*C+C/2,y*C+C/2,17)?0:1;navG={C,cw,ch,f};navMap=mapId;return navG}
+function navNext(p,tx,ty){const G=navGrid(),{C,cw,ch,f}=G,ci=(x,y)=>Math.max(0,Math.min(ch-1,Math.floor(y/C)))*cw+Math.max(0,Math.min(cw-1,Math.floor(x/C)));
+ const s0=ci(p.x,p.y),g0=ci(tx,ty);if(s0===g0)return[tx,ty];const prev=new Int32Array(cw*ch).fill(-1);prev[s0]=s0;const q=[s0];let found=false;
+ for(let h=0;h<q.length;h++){const c=q[h];if(c===g0){found=true;break}const cx=c%cw,cy=(c/cw)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=cw||ny>=ch)continue;const n=ny*cw+nx;if(prev[n]!==-1||(!f[n]&&n!==g0))continue;prev[n]=c;q.push(n)}}
+ if(!found)return[tx,ty];const path=[];let c=g0;while(c!==s0){path.push(c);c=prev[c]}const pick=path[Math.max(0,path.length-2)];return[(pick%cw)*C+C/2,((pick/cw)|0)*C+C/2]}
+function clearLine(a,b){const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/20);for(let i=1;i<n;i++){const x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(overlapsSolid(x,y,6))return false}return true}
+function botInput(p){const o=P[0],B=botS,dt=1/60;B.cd-=dt;B.t-=dt;const r={mx:0,my:0,u:false,g:false,b:false,e:false,x:false,m:0};
+ let tx=o.x,ty=o.y,want=p.w?230:0;
+ if(!p.w){let best=null,bd=1e9;for(const it of items){if(it.trap||IT[it.t].c!=='atk')continue;const d=Math.hypot(it.x-p.x,it.y-p.y);if(d<bd){bd=d;best=it}}if(best){tx=best.x;ty=best.y;want=0}}
+ if(p.hp<=6&&!p.fd){for(const it of items)if(IT[it.t].c==='food'&&Math.hypot(it.x-p.x,it.y-p.y)<260){tx=it.x;ty=it.y;want=0}}
+ const dTarget=Math.hypot(tx-p.x,ty-p.y),los=clearLine(p,{x:tx,y:ty});
+ if(Math.hypot(p.x-(B.px||0),p.y-(B.py||0))<.6)B.stuck=(B.stuck||0)+dt;else B.stuck=0;B.px=p.x;B.py=p.y;
+ B.rt=(B.rt||0)-dt;
+ if(B.stuck>.5){B.stuck=0;B.rt=.45;const a=Math.random()*TAU;B.mx=Math.cos(a);B.my=Math.sin(a)}
+ else if(B.rt<=0){if(!los){const w=navNext(p,tx,ty);const dx=w[0]-p.x,dy=w[1]-p.y,d=Math.hypot(dx,dy)||1;B.mx=dx/d;B.my=dy/d}
+  else if(B.t<=0){B.t=.25+Math.random()*.35;const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy)||1;let mx=dx/d,my=dy/d;if(want&&dTarget<want){mx=-mx*.6+(Math.random()-.5);my=-my*.6+(Math.random()-.5)}B.mx=mx+(Math.random()-.5)*.6;B.my=my+(Math.random()-.5)*.6}}
+ r.mx=B.mx;r.my=B.my;
+ const ao=Math.atan2(o.y-p.y,o.x-p.x),od=Math.hypot(o.x-p.x,o.y-p.y);
+ const see=clearLine(p,o);
+ if(p.w&&see&&B.cd<=0&&od<520&&Math.abs(angD(ao,p.a))<.3){r.u=true;B.cd=1.4+Math.random()*1.4}
+ else if(p.w&&see&&od<520&&B.cd<=.6){r.mx=Math.cos(ao)*.3;r.my=Math.sin(ao)*.3}
+ if(!p.w&&od<60&&B.cd<=0){r.u=true;B.cd=.9}
+ if(p.sh&&p.guard<=0&&Math.random()<.5)for(const q of proj){if(q.o!==p&&Math.hypot(q.x-p.x,q.y-p.y)<110){r.g=true;break}}
+ if(p.fd&&p.hp<=6)r.e=true;
+ if(p.en>=1&&od<140&&Math.random()<.02)r.x=true;else if(p.en>=1&&Math.random()<.004)r.b=true;
+ if(Math.random()<.002)r.m=1+Math.floor(Math.random()*3);
+ return r}
+function leavePractice(){PRAC=false;document.documentElement.classList.remove('net0');for(const i of[0,1]){let v=null,c=null;try{v=localStorage.getItem('catname'+i);c=localStorage.getItem('catpick'+i)}catch(e){}setCat(i,c||(i?'xanh':'hong'),true);setName(i,v||P[i].name)}P.forEach(resetP);items=[];proj=[];gas=[];ev=null;score=[0,0];roundNo=1;st='menu';showOv()}
 async function leaveRoom(){
+ if(PRAC){leavePractice();return}
  if(!NET)return;const n=NET;NET=null;netMsg='';
  document.documentElement.classList.remove('net0','net1');
  try{if(n.named)await n.r.leave();else await n.r.presence({role:null,code:null,s:null,g:null,in:null})}catch(e){}
