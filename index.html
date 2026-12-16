@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mèo Đại Chiến</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -76,8 +76,9 @@ kbd{display:inline-block;min-width:28px;padding:0 7px;margin:1px;border-radius:7
 .net0 .t1,.net1 .t0{display:none}button.ghost{background:transparent;color:#fff;box-shadow:none;border:2px solid #fff8}
 .online{margin:10px auto 0;padding:10px 12px;border-radius:14px;background:#ffffff14;max-width:620px;display:grid;gap:8px}.online .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}.online input{font:800 20px 'Baloo 2',sans-serif;width:7em;text-align:center;text-transform:uppercase;letter-spacing:.12em;padding:4px 10px;border-radius:12px;border:3px solid #ffd84d;min-height:44px}.code{font-size:44px;font-weight:800;letter-spacing:.15em;line-height:1;color:#ffd84d}.small{font-size:14px;opacity:.85}
 .tb.on{opacity:1;transform:scale(.92)}
-.joy{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid #fff8;background:#fff2;display:none;pointer-events:none;opacity:.75}.joy.rest{opacity:.28}
-.joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fffc}
+.joy{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:3px solid #fff9;background:radial-gradient(circle,#fff1 0,#fff3 70%);display:none;pointer-events:none;opacity:.8}.joy.rest{opacity:.4}.joy s{position:absolute;text-decoration:none;color:#fffa;font-size:14px;line-height:1}.joy .u{left:50%;top:6px;transform:translateX(-50%)}.joy .d{left:50%;bottom:6px;transform:translateX(-50%)}.joy .l{top:50%;left:7px;transform:translateY(-50%)}.joy .r{top:50%;right:7px;transform:translateY(-50%)}
+.touch,.touch body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}.touch #ov{touch-action:pan-y}
+.joy i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;box-shadow:0 2px 6px #0005;border-radius:50%;background:#fffc}
 #j0 i{background:var(--l0,#ff8cc6)}#j1 i{background:var(--l1,#6cc3ff)}
 .pill{position:absolute;top:6px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:#2d1b33cc;color:#fff;border-radius:999px;padding:2px 4px 2px 14px;font-weight:800;font-size:18px}
 .pill button{min-height:36px;width:40px;padding:0;font-size:16px;box-shadow:none}
@@ -96,7 +97,7 @@ kbd{display:inline-block;min-width:28px;padding:0 7px;margin:1px;border-radius:7
 <div class="stage">
   <canvas id="cv"></canvas>
   <div id="tl">
-    <div class="joy" id="j0"><i></i></div><div class="joy" id="j1"><i></i></div>
+    <div class="joy" id="j0"><i></i><s class="u">▲</s><s class="d">▼</s><s class="l">◀</s><s class="r">▶</s></div><div class="joy" id="j1"><i></i><s class="u">▲</s><s class="d">▼</s><s class="l">◀</s><s class="r">▶</s></div>
     <button class="tb k-n t0" data-c="KeyF">Ném</button><button class="tb k-d t0" data-c="KeyG">Đỡ</button><button class="tb k-a t0" data-c="KeyE" id="ba0">Ăn</button><button class="tb k-t t0" data-c="KeyR" id="bt0">Tốc</button><button class="tb k-x t0" data-c="KeyQ" id="bx0">Xì 💨</button>
     <button class="tb k-n t1" data-c="Slash">Ném</button><button class="tb k-d t1" data-c="Period">Đỡ</button><button class="tb k-a t1" data-c="Semicolon" id="ba1">Ăn</button><button class="tb k-t t1" data-c="Comma" id="bt1">Tốc</button><button class="tb k-x t1" data-c="KeyK" id="bx1">Xì 💨</button><button class="tb eb eb1" data-c="Digit1" aria-label="Thả tim">💕</button><button class="tb eb eb2" data-c="Digit2" aria-label="Chọc tức">😜</button><button class="tb eb eb3" data-c="Digit3" aria-label="Xin lỗi">🥺</button>
     <div class="pill"><span id="sc2">0 – 0</span><button id="pz" aria-label="Tạm dừng">II</button></div>
@@ -697,6 +698,7 @@ function render(){
  if(ev&&ev.k==='rb'){ctx.save();ctx.translate(ev.x,ev.y);ell(ctx,3,6,24,8,'rgba(0,0,0,.2)',null);circ(ctx,0,0,22,'#9aa5b1');circ(ctx,0,0,16,'#c3ccd6',null);circ(ctx,Math.cos(ev.a)*12,Math.sin(ev.a)*12,4,Math.floor(perfT*6)%2?'#ff5f6d':'#ffe14d',OL,1.5);ctx.rotate(perfT*12);line(ctx,-20,0,-27,0,OL,2);line(ctx,20,0,27,0,OL,2);ctx.restore()}
  if(ev&&ev.k==='ms'){ctx.save();ctx.translate(ev.x,ev.y);ctx.rotate(ev.a);ctx.beginPath();ctx.moveTo(-10,0);ctx.quadraticCurveTo(-22,Math.sin(perfT*20)*6,-30,0);ctx.strokeStyle='#ff9fc8';ctx.lineWidth=2.5;ctx.stroke();ell(ctx,0,0,12,8,'#b8bcc8');circ(ctx,4,-7,5,'#d6d9e2',OL,1.8);circ(ctx,4,7,5,'#d6d9e2',OL,1.8);circ(ctx,12,0,2.5,'#ff8cc6',null);circ(ctx,6,-2.5,1.6,OL,null);circ(ctx,6,2.5,1.6,OL,null);ctx.restore()}
  [...P].sort((a,b)=>(b.down||0)-(a.down||0)||a.y-b.y).forEach(p=>p.down?drawDown(ctx,p):drawCat(ctx,p));
+ if(st==='play'||st==='count')for(const p of P){if(p.down||p.win)continue;const mine=!NET||ME()===p.i;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=mine?.42:.18;ctx.setLineDash([7,6]);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(30,0);ctx.lineTo(66,0);ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(80,0);ctx.lineTo(64,-9);ctx.lineTo(64,9);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();ctx.restore()}
  for(const p of P){if(p.down)continue;const e=p.emt>0&&EMO[p.em]?EMO[p.em].e:p.sick>0?'🤢':st==='over'&&endC===2&&p.i===lastW?'😜':'';if(e){ctx.font='34px sans-serif';ctx.textAlign='center';ctx.fillText(e,p.x,p.y-62+Math.sin(perfT*6)*3)}}
  if(st==='over'&&endC===1){ctx.save();ctx.textAlign='center';for(let k=0;k<10;k++){const ph=(perfT*.6+k/10)%1,cx=(P[0].x+P[1].x)/2;ctx.globalAlpha=1-ph;ctx.font=(14+k%3*6)+'px sans-serif';ctx.fillText('💕',cx+Math.sin(k*2.3+perfT)*44,P[0].y-20-ph*90)}ctx.restore()}
  if(st==='over'&&endC===2){const V=P[lastW];if(Math.floor(perfT*1.5)%2){ctx.font='800 18px "Baloo 2",sans-serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle=OL;ctx.strokeText('Lêu lêu!',V.x+40,V.y-40);ctx.fillStyle='#ffe14d';ctx.fillText('Lêu lêu!',V.x+40,V.y-40)}}
@@ -801,6 +803,10 @@ function layoutRot(){if(!TOUCH)return;const vw=innerWidth,vh=innerHeight,portrai
  resize()}
 if(TOUCH){
  document.documentElement.classList.add('touch');
+ for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+ document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+ {let lastTouch=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouch<400&&!(e.target.closest&&e.target.closest('input')))e.preventDefault();lastTouch=n},{passive:false})}
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1||!(e.target.closest&&e.target.closest('#ov')))e.preventDefault()},{passive:false});
  addEventListener('resize',layoutRot);addEventListener('orientationchange',()=>setTimeout(layoutRot,250));
  $('rb').addEventListener('click',()=>{rotOverride=!document.documentElement.classList.contains('rot');layoutRot()});
  layoutRot();
@@ -810,16 +816,19 @@ if(TOUCH){
   const up=e=>{down.delete(c);b.classList.remove('on')};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)}
  $('pz').addEventListener('pointerdown',e=>{e.stopPropagation();if(!isGuest()&&(st==='play'||st==='count')){prevSt=st;st='paused';showOv()}});
  tl.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();const L=toLocal(e);if(NET&&L.x>tl.clientWidth*.6)return;const i=NET?ME():L.x<tl.clientWidth/2?0:1,j=tj[i];if(j.on)return;
-  Object.assign(j,{on:1,id:e.pointerId,ox:L.x,oy:L.y,x:0,y:0});const el=$('j'+i);el.classList.remove('rest');el.style.display='block';el.style.left=L.x+'px';el.style.top=L.y+'px';el.firstChild.style.transform='';try{tl.setPointerCapture(e.pointerId)}catch(_){}});
- tl.addEventListener('pointermove',e=>{for(let i=0;i<2;i++){const j=tj[i];if(!j.on||j.id!==e.pointerId)continue;const L=toLocal(e);let dx=L.x-j.ox,dy=L.y-j.oy;const d=Math.hypot(dx,dy),mx=46;if(d>mx){dx*=mx/d;dy*=mx/d}j.x=dx/mx;j.y=dy/mx;$('j'+i).firstChild.style.transform='translate('+dx+'px,'+dy+'px)'}});
+  const rp=restPos(i);let ox=L.x,oy=L.y;if(Math.hypot(L.x-rp[0],L.y-rp[1])<150){ox=rp[0];oy=rp[1]}
+  Object.assign(j,{on:1,id:e.pointerId,ox,oy,x:0,y:0});const el=$('j'+i);el.classList.remove('rest');el.style.display='block';el.style.left=ox+'px';el.style.top=oy+'px';el.firstChild.style.transform='';moveJoy(j,i,L);try{tl.setPointerCapture(e.pointerId)}catch(_){}});
+ tl.addEventListener('pointermove',e=>{for(let i=0;i<2;i++){const j=tj[i];if(!j.on||j.id!==e.pointerId)continue;moveJoy(j,i,toLocal(e))}});
  const rel=e=>{for(let i=0;i<2;i++){const j=tj[i];if(j.on&&j.id===e.pointerId){j.on=0;j.x=j.y=0;restJoy()}}};
  tl.addEventListener('pointerup',rel);tl.addEventListener('pointercancel',rel);
  addEventListener('resize',()=>setTimeout(restJoy,50));setInterval(restJoy,700);
 }
+function moveJoy(j,i,L){let dx=L.x-j.ox,dy=L.y-j.oy;const d=Math.hypot(dx,dy),mx=50;if(d>mx){dx*=mx/d;dy*=mx/d}j.x=dx/mx;j.y=dy/mx;$('j'+i).firstChild.style.transform='translate('+dx+'px,'+dy+'px)'}
+function restPos(i){const tl=$('tl'),w=tl.clientWidth,h=tl.clientHeight;return NET?[Math.max(120,w*.15),h-125]:[i?w-Math.max(250,w*.26):Math.max(250,w*.26),h-130]}
 function restJoy(){if(!TOUCH)return;const tl=$('tl'),w=tl.clientWidth,h=tl.clientHeight,show=st==='play'||st==='count'||st==='paused';
  for(let i=0;i<2;i++){if(tj[i].on)continue;const el=$('j'+i);const mine=NET?ME()===i:true;
   if(!show||!mine||!w){el.style.display='none';continue}
-  const x=NET?Math.max(110,w*.14):(i?w-Math.max(250,w*.26):Math.max(250,w*.26)),y=NET?h-120:h-130;
+  const[x,y]=restPos(i);
   el.classList.add('rest');el.style.display='block';el.style.left=x+'px';el.style.top=y+'px';el.firstChild.style.transform=''}}
 
 /* ---------- intro cutscene ---------- */
