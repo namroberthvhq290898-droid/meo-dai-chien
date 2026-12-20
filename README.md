@@ -4,4 +4,4 @@ Game 2 người: hai chú mèo đuổi đánh nhau bằng đồ trong nhà. Chơ
 
 Mở trên điện thoại rồi chọn "Thêm vào màn hình chính" để cài như app.
 
-Mèo Cõng Nhau (thư mục `cong/`): game co-op hai người, mèo nhỏ chui lỗ leo rèm, mèo to đẩy tủ đè nút nặng, cõng và tung nhau để qua 4 màn.
+Mèo Cõng Nhau (thư mục `cong/`): game co-op hai người, mèo nhỏ chui lỗ leo rèm, mèo to đẩy tủ đè nút nặng, cõng và tung nhau để qua 5 màn.

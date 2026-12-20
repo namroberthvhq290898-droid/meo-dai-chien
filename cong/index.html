@@ -203,7 +203,7 @@ const CATS=[
 const MALE=['xanh','bacha','mun','nang','xamtro','socola','man'];
 
 CATS.forEach(c=>c.side=MALE.includes(c.id)?1:0);
-const LEVELS=[{"name": "Phòng khách", "sub": "Chui lỗ, cõng nhau, tung nhau", "theme": "living", "map": ["#           #######                       #                    #", "#           #######                       #                    #", "#           #######                       #                    #", "#           #######                       #                    #", "#           #######                       #                    #", "#           #######                       #                    #", "#           #######                       #                    #", "#           #######                    3 F#                    #", "#           #######                   #####                    #", "#           #######                       #                    #", "#           #######                       #                    #", "#           #######                       #                    #", "#           #######                       c      F             #", "#           #######          2   F C      c  3          G      #", "#           #######       ######################################", "#           a           kk######################################", "#  X  Y        F     1 C  ######################################", "################################################################", "################################################################", "################################################################"], "signs": [[1, 7, "Mèo nhỏ chui lọt lỗ thấp! Chui qua rồi đứng lên nút tròn để mở cửa cho mèo to."], [19, 6, "Tường cao 3 ô! Mèo nhỏ bấm 🐾 CÕNG để ngồi lên đầu mèo to, rồi Nhảy. Lên rồi đứng lên nút để hiện bậc thang."], [27, 2, "Kệ cao quá! Mèo nhỏ ngồi trên đầu mèo to, bấm 🚀 TUNG để bay lên kệ."], [44, 6, "Mèo to đứng nút này giữ cửa cho mèo nhỏ đi qua."]], "links": {"a": "1", "k": "2", "c": "3"}}, {"name": "Nhà bếp", "sub": "Tủ nặng, rèm cửa và cây cầu", "theme": "kitchen", "map": ["#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #           F         1                                #", "#             #    R#####################                            #", "#             #    R                                  F              #", "#             e  F R                                          G      #", "#             e    R                                ##################", "#             e    R                                ##################", "#             e    R                                ##################", "# X Y  H   5  e C  R                       C  H     ##################", "##################################jjjjj###############################", "##################################^^^^^###############################", "######################################################################"], "signs": [[1, 6, "Nút vàng to chỉ mèo to hoặc tủ nặng mới đè được. Mèo to đẩy tủ lên nút!"], [20, 4, "Mèo nhỏ leo rèm giỏi! Đứng sát rèm, giữ nút Nhảy để trèo lên."], [23, 12, "Mèo nhỏ đứng lên nút trên kệ để nối cầu cho mèo to qua chông."], [42, 6, "Tường cao 4 ô: mèo to đẩy tủ sát tường làm bậc rồi nhảy lên."]], "links": {"e": "5", "j": "1"}}, {"name": "Phòng ngủ", "sub": "Gầm giường, lò xo và cầu hai đầu", "theme": "bedroom", "map": ["#          #                                                     #", "#          #                                                     #", "#          #                                                     #", "#          #                                                     #", "#          #                                                     #", "#          #                                                     #", "#          #                                                     #", "#          #                                                     #", "#          #                                  F                  #", "#          #                                                     #", "#          #                     2  C  6            3      G     #", "#          #                  ############kkkkkkkk################", "#          #                  ############        ################", "#          e              b   ############        ################", "#          e              b   ############        ################", "#          e   #######    b   ############        ################", "# X  Y  5  e     F 1   C  b  S############        ################", "##########################################        ################", "##########################################^^^^^^^^################", "##################################################################"], "signs": [[1, 6, "Mèo to đè nút vàng mở cửa cho mèo nhỏ. Mèo nhỏ chui gầm giường tìm nút mở cửa lại cho mèo to."], [18, 4, "Mèo nhỏ được TUNG qua cửa, nhún lò xo lên trên rồi đè nút mở cửa cho mèo to."], [37, 3, "Mèo to đè nút vàng cho mèo nhỏ qua cầu, rồi mèo nhỏ đè nút bên kia cho mèo to."]], "links": {"e": "51", "b": "2", "k": "36"}}, {"name": "Mái nhà", "sub": "Dây leo, bậc thang và ống khói", "theme": "roof", "map": ["#                                                   #                #", "#                                                   #                #", "#                                  F  C             #                #", "#                             ###########           #                #", "#                             ###########           #                #", "#                             ###########           #                #", "#                1  F C H     ###########        3 F#                #", "#            R###########################       #####                #", "#            R###########################           #                #", "#          jjR###########################           #                #", "#            R###########################           #                #", "#       jj   R###########################           #                #", "#            R###########################           c                #", "#    jj      R###########################           c  3      G      #", "#            R########################################################", "# jj         R########################################################", "# X Y        R########################################################", "######################################################################", "######################################################################", "######################################################################"], "signs": [[5, 5, "Mèo nhỏ trèo dây leo lên mái, đứng lên nút để hiện bậc thang cho mèo to."], [18, 0, "Tường 4 ô: đẩy tủ làm bậc nhé!"], [41, 2, "Ống khói cao: tung mèo nhỏ lên!"]], "links": {"j": "1", "c": "3"}}];
+const LEVELS=[{"name": "Phòng khách", "sub": "Chui lỗ, cõng nhau, tung nhau", "theme": "living", "map": ["#           #######                       #           #          #", "#           #######                       #           #          #", "#           #######                       #           #          #", "#           #######                       #           #          #", "#           #######                       #           #          #", "#           #######                       #           #          #", "#           #######                       #           #          #", "#           #######                    3 F#           #          #", "#           #######                   #####           #          #", "#           #######                       #           #          #", "#           #######                       #           #          #", "#           #######                       #      F    #          #", "#           #######                       c           d          #", "#           #######          2   F C      c  3  4  4  d     G    #", "#           #######       ########################################", "#           a           kk########################################", "#  X  Y        F     1 C  ########################################", "##################################################################", "##################################################################", "##################################################################"], "signs": [[1, 7, "Mèo nhỏ chui lọt lỗ thấp! Chui qua rồi đứng lên nút tròn để mở cửa cho mèo to."], [19, 6, "Tường cao 3 ô! Mèo nhỏ bấm 🐾 CÕNG để ngồi lên đầu mèo to, rồi Nhảy. Lên rồi đứng lên nút để hiện bậc thang."], [27, 2, "Kệ cao quá! Mèo nhỏ ngồi trên đầu mèo to, bấm 🚀 TUNG để bay lên kệ."], [42, 8, "Mèo to đứng nút này giữ cửa cho mèo nhỏ đi qua."], [49, 2, "Cửa đôi 👥: hai bé cùng đứng lên hai nút tím. Nút hẹn giờ giữ thêm 3 giây, chạy nhanh qua cửa!"]], "links": {"a": "1", "k": "2", "c": "3", "d": "&4"}, "timers": {"4": 3}, "decor": [["sofa", 2, 16], ["lamp", 8, 16], ["frame", 4, 9], ["rug", 18, 16], ["tv", 29, 13], ["books", 36, 13], ["clock", 46, 6], ["frame", 56, 7], ["plant", 62, 13]]}, {"name": "Nhà bếp", "sub": "Tủ nặng, rèm cửa và cây cầu", "theme": "kitchen", "map": ["#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #                                                      #", "#             #           F         1                                #", "#             #    R#####################                            #", "#             #    R                                  F              #", "#             e  F R                                          G      #", "#             e    R                                ##################", "#             e    R                                ##################", "#             e    R                                ##################", "# X Y  H   5  e C  R     V              #  C  H     ##################", "##################################jjjjj###############################", "##################################^^^^^###############################", "######################################################################"], "signs": [[1, 6, "Nút vàng to chỉ mèo to hoặc tủ nặng mới đè được. Mèo to đẩy tủ lên nút!"], [20, 4, "Mèo nhỏ leo rèm giỏi! Đứng sát rèm, giữ nút Nhảy để trèo lên."], [29, 4, "Mèo nhỏ đứng lên nút trên kệ để nối cầu cho mèo to qua chông."], [21, 12, "Robot hút bụi! Chạm là hút mất mèo nhỏ. Mèo to chặn đầu robot, robot sẽ quay lại."], [42, 6, "Tường cao 4 ô: mèo to đẩy tủ sát tường làm bậc rồi nhảy lên."]], "links": {"e": "5", "j": "1"}, "decor": [["fridge", 1, 16], ["stove", 16, 16], ["table", 27, 16], ["clock", 31, 6], ["plant", 44, 16], ["frame", 56, 7], ["table", 58, 12]]}, {"name": "Phòng ngủ", "sub": "Gầm giường, lò xo và cầu hai đầu", "theme": "bedroom", "map": ["#          #                                                    #      #", "#          #                                                    #      #", "#          #                                                    #      #", "#          #                                                    #      #", "#          #                                                    #      #", "#          #                                                    #      #", "#          #                                                    #      #", "#          #                                                    #      #", "#          #                                  F                 #      #", "#          #                                               ###  d      #", "#          #                     2  C  6            3   7 F 4   d  G   #", "#          #                  ############kkkkkkkk######################", "#          #                  ############        ######################", "#          e              b   ############        ######################", "#          e              b   ############        ######################", "#          e   #######    b   ############        ######################", "# X  Y  5  e     F 1   C  b  S############        ######################", "##########################################        ######################", "##########################################^^^^^^^^######################", "########################################################################"], "signs": [[1, 6, "Mèo to đè nút vàng mở cửa cho mèo nhỏ. Mèo nhỏ chui gầm giường tìm nút mở cửa lại cho mèo to."], [18, 4, "Mèo nhỏ được TUNG qua cửa, nhún lò xo lên trên rồi đè nút mở cửa cho mèo to."], [37, 3, "Mèo to đè nút vàng cho mèo nhỏ qua cầu, rồi mèo nhỏ đè nút bên kia cho mèo to."], [53, 3, "Cửa đôi 👥: mèo to đè nút vàng, mèo nhỏ chui gầm tủ đè nút tím. Cửa mở vài giây, chạy nhanh!"]], "links": {"e": "51", "b": "2", "k": "36", "d": "&47"}, "timers": {"4": 3.5, "7": 3.5}, "decor": [["bed", 2, 16], ["toys", 13, 16], ["frame", 20, 8], ["wardrobe", 31, 10], ["clock", 33, 4], ["toys", 52, 10], ["lamp", 66, 10]]}, {"name": "Gác mái", "sub": "Robot hút bụi và nút hẹn giờ", "theme": "attic", "map": ["#                                 #                         #            #", "#                                 #                         #            #", "#                                 #                         #            #", "#                                 #                         #            #", "#                                 #                         #            #", "#                                 #                         #            #", "#                                 #                         #            #", "#                              1 F#             F 4         #            #", "#                             #####          R#######       #            #", "#                                 #          R              #            #", "#                                 #          R              #            #", "#                                 #          R              #            #", "#                                 #          R              #            #", "#          F                      a          R              d            #", "#                  C              a  C       R          4   d  #   G  V  #", "#                #########################################################", "# X Y #     V    #########################################################", "##########################################################################", "##########################################################################", "##########################################################################"], "signs": [[1, 6, "Robot hút bụi đang dọn gác! Mèo to đi trước chặn robot, hoặc cõng mèo nhỏ qua."], [19, 2, "Kệ cao: TUNG mèo nhỏ lên nút hẹn giờ. Cửa mở 4 giây, mèo nhỏ nhảy xuống chạy thật nhanh!"], [38, 2, "Cửa đôi 👥: mèo nhỏ leo rèm đè nút trên cao, mèo to đè nút dưới. Hai nút cùng sáng thì cửa mở."], [61, 6, "Thêm một robot! Mèo to cõng mèo nhỏ về ổ nhé."]], "links": {"a": "1", "d": "&4"}, "timers": {"1": 4, "4": 3}, "decor": [["web", 1, -1], ["boxes", 8, 16], ["trunk", 22, 14], ["web", 35, -1], ["boxes", 52, 14], ["lamp", 41, 14]]}, {"name": "Mái nhà", "sub": "Dây leo, bậc thang và ống khói", "theme": "roof", "map": ["#                                                   #                #", "#                                                   #                #", "#                                  F  C             #                #", "#                             ###########           #                #", "#                             ###########           #                #", "#                             ###########           #                #", "#                1  F C H     ###########        3 F#                #", "#            R###########################       #####                #", "#            R###########################           #                #", "#          jjR###########################           #                #", "#            R###########################           #                #", "#       jj   R###########################           #                #", "#            R###########################           c                #", "#    jj      R###########################           c  3      G      #", "#            R########################################################", "# jj         R########################################################", "# X Y        R########################################################", "######################################################################", "######################################################################", "######################################################################"], "signs": [[5, 5, "Mèo nhỏ trèo dây leo lên mái, đứng lên nút để hiện bậc thang cho mèo to."], [18, 0, "Tường 4 ô: đẩy tủ làm bậc nhé!"], [41, 2, "Ống khói cao: tung mèo nhỏ lên!"]], "links": {"j": "1", "c": "3"}, "decor": [["antenna", 6, 2], ["chimney", 19, 6], ["antenna", 33, 2], ["lights", 42, 9], ["chimney", 58, 13], ["antenna", 65, 13]]}];
 const $=id=>document.getElementById(id);
 const cv=$("cv"),ov=$('ov'),ovb=$('ovb');
 const TOUCH=('ontouchstart' in window)||matchMedia('(pointer:coarse)').matches;
@@ -212,7 +212,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* ---------- tuning ---------- */
-const GRAV=2000,SPRING=1150,MAXF=950,TUNG=1050;
+const GRAV=2000,SPRING=1150,MAXF=950,TUNG=1050,BOTW=34,BOTH=22,BOTV=105;
 // slot 0 = small cat, slot 1 = big cat
 const DIM=[{w:26,h:24,s:.66,jump:690,run:240,role:'Mèo nhỏ'},{w:46,h:52,s:1.28,jump:620,run:205,role:'Mèo to'}];
 const EMO=[null,'💕','😜','🥺'];
@@ -230,11 +230,12 @@ let LV=null,LI=0,stat=null;
 const isDoor=c=>c>='a'&&c<='h',isBridge=c=>c>='j'&&c<='q';
 function parseLevel(i){
  const d=LEVELS[i],rows=d.map,Hh=rows.length,Ww=Math.max(...rows.map(r=>r.length));
- const L={i,name:d.name,sub:d.sub,theme:d.theme,W:Ww,H:Hh,g:[],plates:[],doors:{},links:d.links||{},boxes0:[],fish:[],cps:[],spawn:[],goal:null,signs:d.signs||[]};
+ const L={i,name:d.name,sub:d.sub,theme:d.theme,W:Ww,H:Hh,g:[],plates:[],doors:{},links:d.links||{},timers:d.timers||{},decor:d.decor||[],bots0:[],boxes0:[],fish:[],cps:[],spawn:[],goal:null,signs:d.signs||[]};
  for(let y=0;y<Hh;y++){const r=[];for(let x=0;x<Ww;x++){let c=rows[y][x]||' ';
   if(c==='X'||c==='Y'){L.spawn[c==='X'?0:1]={x:x*T+T/2,y:(y+1)*T};c=' '}
   else if(c==='B'){L.boxes0.push({x:x*T+T/2,y:(y+1)*T,w:38,heavy:0});c=' '}
   else if(c==='H'){L.boxes0.push({x:x*T+T,y:(y+1)*T,w:78,heavy:1});c=' '}
+  else if(c==='V'){L.bots0.push({x:x*T+T/2,y:(y+1)*T});c=' '}
   else if(c==='F'){L.fish.push({x:x*T+T/2,y:y*T+T/2});c=' '}
   else if(c==='C'){L.cps.push({x:x*T+T/2,y:(y+1)*T});c=' '}
   else if(c==='G'){L.goal={x:x*T,y:(y+1)*T};c=' '}
@@ -256,13 +257,15 @@ let S=null;
 function newCat(i){return{i,x:0,y:0,vx:0,vy:0,on:false,face:i?-1:1,coy:0,jb:0,stand:-1,ph:0,squash:0,em:0,emT:0,push:false,px:0,climb:false,act:0}}
 function resetLevel(i,keepStats){
  LI=i;LV=parseLevel(i);buildStatic();
- S={lv:i,cats:[newCat(0),newCat(1)],boxes:LV.boxes0.map(b=>({x:b.x,y:b.y,vy:0,x0:b.x,y0:b.y,w:b.w,heavy:b.heavy})),open:{},fish:LV.fish.map(()=>0),cp:-1,t:0,falls:0,dead:0,clear:0,fx:[],fxId:S?S.fxId:0};
+ S={lv:i,cats:[newCat(0),newCat(1)],bots:LV.bots0.map(b=>({x:b.x,y:b.y,x0:b.x,y0:b.y,dir:1,vy:0})),boxes:LV.boxes0.map(b=>({x:b.x,y:b.y,vy:0,x0:b.x,y0:b.y,w:b.w,heavy:b.heavy})),open:{},fish:LV.fish.map(()=>0),cp:-1,t:0,falls:0,dead:0,clear:0,fx:[],fxId:S?S.fxId:0};
  for(const k in LV.doors)S.open[k]=0;
+ for(const p of LV.plates){p.hold=0;p.raw=false;p.on=false;p.was=false}
  placeCats();cam.x=cam.y=null;cam.z=1;
  if(!keepStats)stat={t:0,falls:0,fish:0,total:0};
 }
 function placeCats(){
  const c=S.cp>=0?LV.cps[S.cp]:null;
+ for(const b of S.bots){b.x=b.x0;b.y=b.y0;b.vy=0;b.dir=1}
  for(const k of[0,1]){const p=S.cats[k],s=c?{x:c.x+(k?30:-30),y:c.y}:LV.spawn[k];Object.assign(p,{x:s.x,y:s.y,vx:0,vy:0,on:false,stand:-1,coy:0,jb:0,climb:false})}}
 function fx(k,x,y){S.fxId++;S.fx.push([S.fxId,k,x|0,y|0]);if(S.fx.length>14)S.fx.shift();playFx(k,x,y)}
 let pops=[],parts=[];
@@ -274,6 +277,7 @@ function playFx(k,x,y){sfx(k);
  if(k==='tung'){burst(x,y,'#ffd84d',14);pops.push({x,y:y-20,t:0,s:'Tung nè! 🚀'})}
  if(k==='hop'){burst(x,y,'#ff9cc8',8);pops.push({x,y:y-30,t:0,s:'Cõng nhau 💕'})}
  if(k==='nope')pops.push({x,y:y-40,t:0,s:'Lại gần bạn đã!'});
+ if(k==='bot'){burst(x,y,'#b8c2cc',16);pops.push({x,y:y-40,t:0,s:'Bị robot hút mất! 🌀'})}
  if(k==='nope2')pops.push({x,y:y-40,t:0,s:'Chật quá!'});
  if(k==='win'){for(let i=0;i<4;i++)burst(x+(Math.random()-.5)*120,y-40-Math.random()*60,['#ff5d8f','#ffd84d','#7cf06b','#6cc3ff'][i],14)}
  if(k==='door')pops.push({x,y,t:0,s:'Cạch!'});
@@ -321,7 +325,6 @@ function action(c){
  fx('nope',c.x,c.y-DIM[c.i].h)}
 function catStep(c,inp,dt){
  const D=DIM[c.i],o=S.cats[1-c.i];
- if(c.stand>=0)moveX(c,o.x-o.px,D.w,D.h,-1);
  let dir=(inp.r?1:0)-(inp.l?1:0);if(dir)c.face=dir;
  if(c.tl>0){c.tl-=dt;dir=0}
  if(inp.ap){inp.ap=0;action(c)}
@@ -358,18 +361,30 @@ function catStep(c,inp,dt){
  if(c.on)c.ph+=Math.abs(c.vx)*dt*.06;
 }
 // keep the small cat on the big cat's head when the big cat moves up
-function riderFix(){const sm=S.cats[0],bg=S.cats[1];
- if(sm.stand!==1)return;
- if(Math.abs(sm.x-bg.x)>=(DIM[1].w+DIM[0].w)/2-6){sm.stand=-1;sm.on=false;return}
- const dy=(bg.y-DIM[1].h)-sm.y;if(dy<-.01){moveY(sm,dy,DIM[0].w,DIM[0].h,false);sm.vy=0;sm.on=true}}
+function riderFix(bx0){const sm=S.cats[0],bg=S.cats[1];
+ if(!sm.ride||sm.vy<0||sm.climb)return;
+ moveX(sm,bg.x-bx0,DIM[0].w,DIM[0].h,-1);
+ if(Math.abs(sm.x-bg.x)>=(DIM[1].w+DIM[0].w)/2-6){sm.stand=-1;return}
+ const dy=(bg.y-DIM[1].h)-sm.y;if(Math.abs(dy)>.01)moveY(sm,dy,DIM[0].w,DIM[0].h,false);
+ if(Math.abs((bg.y-DIM[1].h)-sm.y)<.5){sm.vy=0;sm.on=true;sm.stand=1;sm.coy=.1}else sm.stand=-1}
 function boxStep(b,dt){
  b.vy=Math.min(MAXF,b.vy+GRAV*dt);
  const l=moveY(b,b.vy*dt,b.w,b.w,false);if(l)b.vy=0;
  if(!b.lock&&b.vy===0)for(const p of LV.plates){if(p.heavy&&!b.heavy)continue;if(Math.abs(b.x-(p.x+T/2))<14&&Math.abs(b.y-(p.y+T))<4){b.x=p.x+T/2;b.lock=1;fx('click',b.x,b.y-20);pops.push({x:b.x,y:b.y-b.w-10,t:0,s:'Khớp!'})}}
  const ut=tile(Math.floor(b.x/T),Math.floor((b.y-2)/T));if(b.y>(LV.H-1)*T||ut==='^'||ut==='~'){b.x=b.x0;b.y=b.y0;b.vy=0;fx('door',b.x,b.y-40)}}
+function botStep(b,dt){
+ b.vy=Math.min(MAXF,b.vy+GRAV*dt);const l=moveY(b,b.vy*dt,BOTW,BOTH,false);if(l)b.vy=0;
+ if(b.vy!==0)return;
+ const ax=b.x+b.dir*(BOTW/2+3),fx_=Math.floor(ax/T),fy=Math.floor((b.y+2)/T);
+ const ground=tileRect(tile(fx_,fy),fx_,fy)||S.boxes.some(q=>ax>q.x-q.w/2&&ax<q.x+q.w/2&&Math.abs(q.y-q.w-b.y)<4);
+ if(!ground){b.dir*=-1;return}
+ if(moveX(b,b.dir*BOTV*dt,BOTW,BOTH,-1)){b.dir*=-1;return}
+ const bg=S.cats[1],RB=rectOf(bg,DIM[1].w,DIM[1].h),RR=rectOf(b,BOTW,BOTH);
+ if(ov2(RR,RB)&&(bg.x-b.x)*b.dir>0){b.dir*=-1;const nx=b.x<bg.x?RB.l-BOTW/2-.5:RB.r+BOTW/2+.5,ox=b.x;b.x=nx;if(blockedAt(b,BOTW,BOTH))b.x=ox;if(Math.random()<.5)pops.push({x:b.x,y:b.y-30,t:0,s:'Bíp!'})}}
 function hazard(c){const D=DIM[c.i];
  const R={l:c.x-D.w/2+5,r:c.x+D.w/2-5,t:c.y-D.h+6,b:c.y-1};
  if(c.y>LV.H*T+120)return true;
+ if(c.i===0&&S.bots.some(b=>ov2(R,rectOf(b,BOTW-6,BOTH-4))))return 'bot';
  for(let y=Math.floor(R.t/T);y<=Math.floor(R.b/T);y++)for(let x=Math.floor(R.l/T);x<=Math.floor(R.r/T);x++){const t=tile(x,y);
   if(t==='^'&&R.b>y*T+20&&R.r>x*T+5&&R.l<x*T+T-5)return true;
   if(t==='~'&&R.b>y*T+14)return true}
@@ -382,13 +397,16 @@ function step(dt,inps){
  for(const c of S.cats)if(c.emT>0)c.emT-=dt;
  if(S.dead>0){S.dead-=dt;if(S.dead<=0){placeCats()}return}
  S.cats[0].heavyTry=0;
- catStep(S.cats[0],inps[0],dt);catStep(S.cats[1],inps[1],dt);riderFix();
+ const bx0=S.cats[1].x;S.cats[0].ride=S.cats[0].stand===1;
+ catStep(S.cats[0],inps[0],dt);catStep(S.cats[1],inps[1],dt);riderFix(bx0);
  if(S.cats[0].heavyTry&&!(S.hT>0)){S.hT=2.5;pops.push({x:S.cats[0].x,y:S.cats[0].y-40,t:0,s:'Nặng quá! Nhờ mèo to 💪'})}
  if(S.hT>0)S.hT-=dt;
  for(const b of S.boxes)boxStep(b,dt);
+ for(const b of S.bots)botStep(b,dt);
  // plates & doors
- const pressed={};for(const p of LV.plates){p.on=plateOn(p);if(p.on)pressed[p.d]=1;if(p.on&&!p.was)fx('click',p.x+20,p.y+30);p.was=p.on}
- for(const k in LV.doors){const want=[...LV.links[k]].some(d=>pressed[d])?1:0;let o=S.open[k];
+ const pressed={},allOn={};for(const p of LV.plates){p.raw=plateOn(p);const tm=LV.timers[p.d];if(p.raw)p.hold=tm||0;else if(p.hold>0)p.hold=Math.max(0,p.hold-dt);p.on=p.raw||p.hold>0;
+  if(p.on)pressed[p.d]=1;allOn[p.d]=(allOn[p.d]===undefined?true:allOn[p.d])&&p.on;if(p.raw&&!p.was)fx('click',p.x+20,p.y+30);p.was=p.raw}
+ for(const k in LV.doors){const lk=LV.links[k],want=(lk[0]==='&'?[...lk.slice(1)].every(d=>allOn[d]):[...lk].some(d=>pressed[d]))?1:0;let o=S.open[k];
   if(isDoor(k)&&!want&&o>0){const blocked=LV.doors[k].some(t=>{const R={l:t.x*T,r:t.x*T+T,t:t.y*T,b:t.y*T+T};return S.cats.some(c=>ov2(rectOf(c,DIM[c.i].w,DIM[c.i].h),R))||S.boxes.some(b=>ov2(rectOf(b,b.w,b.w),R))});if(blocked)continue}
   const n=clamp(o+(want?4:-4)*dt,0,1);if(o<.5&&n>=.5){const t=LV.doors[k][0];fx('door',t.x*T+20,t.y*T)}S.open[k]=n}
  // fish, checkpoints, hazards, goal
@@ -396,7 +414,7 @@ function step(dt,inps){
   LV.fish.forEach((f,k)=>{if(!S.fish[k]&&Math.abs(c.x-f.x)<D.w/2+16&&Math.abs(c.y-D.h/2-f.y)<D.h/2+18){S.fish[k]=1;fx('fish',f.x,f.y)}});
   LV.cps.forEach((p,k)=>{if(k>S.cp&&Math.abs(c.x-p.x)<60&&c.y-p.y<20&&p.y-c.y<160){S.cp=k;fx('cp',p.x,p.y)}});
  }
- if(S.cats.some(hazard)){S.dead=.9;S.falls++;const c=S.cats.find(hazard);fx('ouch',c.x,c.y-20);return}
+ if(S.cats.some(hazard)){S.dead=.9;S.falls++;const c=S.cats.find(hazard);fx(hazard(c)==='bot'?'bot':'ouch',c.x,c.y-20);return}
  const gz=LV.goal;if(gz){const inG=c=>{const q=c.stand===1?S.cats[1]:c;return q.x>gz.x-10&&q.x<gz.x+T*2+10&&Math.abs(q.y-gz.y)<20&&q.on};
   if(S.cats.every(inG)){S.clear=1;fx('win',gz.x+T,gz.y);onClear()}}
 }
@@ -406,11 +424,36 @@ const THEMES={
  living:{bg:'#ffe6b8',bg2:'#ffd89a',fill:'#c98d4f',top:'#ffcf8a',dark:'#9a6435',cur:'#ff8fa3',cur2:'#e5657e'},
  kitchen:{bg:'#dff3ff',bg2:'#c4e6fb',fill:'#7fb3d9',top:'#ffffff',dark:'#4f86b0',cur:'#ffd36b',cur2:'#e8ab2c'},
  bedroom:{bg:'#ece2ff',bg2:'#dccdfd',fill:'#a77fe0',top:'#ffd0ec',dark:'#7653b5',cur:'#7fd6c2',cur2:'#3fae96'},
+ attic:{bg:'#6d5440',bg2:'#5c4535',fill:'#8f6a48',top:'#c79a6a',dark:'#5e4330',cur:'#e8d5b0',cur2:'#bfa57a'},
  roof:{bg:'#1d1440',bg2:'#2a1d57',fill:'#c9563c',top:'#ef8a5c',dark:'#8e3524',cur:'#5cbf5a',cur2:'#2f8a3a'}};
+function decor(s,k,X,B){s.save();s.lineJoin='round';s.lineCap='round';const o=OL;
+ const R=(x,y,w,h,r,f,lw=3)=>rr(s,X+x,B-y-h,w,h,r,f,o,lw),C=(x,y,r,f)=>circ(s,X+x,B-y,r,f,o,2.5),Ln=(x1,y1,x2,y2,c,w)=>line(s,X+x1,B-y1,X+x2,B-y2,c,w);
+ if(k==='sofa'){R(0,0,120,46,12,'#e46a8a');R(8,30,104,40,14,'#f08aa6');R(-6,0,20,56,8,'#d45478');R(106,0,20,56,8,'#d45478');R(18,24,40,16,8,'#ffc2d4',2);R(62,24,40,16,8,'#ffc2d4',2)}
+ if(k==='lamp'){Ln(20,0,20,110,o,4);R(8,0,24,6,3,'#9a6435',2);s.beginPath();s.moveTo(X+2,B-110);s.lineTo(X+38,B-110);s.lineTo(X+30,B-140);s.lineTo(X+10,B-140);s.closePath();s.fillStyle='#ffe28a';s.fill();s.strokeStyle=o;s.lineWidth=3;s.stroke();s.globalAlpha=.18;circ(s,X+20,B-110,60,'#fff6c9',null);s.globalAlpha=1}
+ if(k==='plant'){R(6,0,28,30,6,'#d9774b');for(const[a,l]of[[-.5,40],[0,52],[.5,40],[-.9,30],[.9,30]]){s.save();s.translate(X+20,B-30);s.rotate(a);s.beginPath();s.ellipse(0,-l/2,7,l/2,0,0,TAU);s.fillStyle='#5cbf5a';s.fill();s.strokeStyle=o;s.lineWidth=2;s.stroke();s.restore()}}
+ if(k==='tv'){R(10,0,80,36,6,'#b98450');R(0,36,100,62,8,'#3a2a4a');R(6,42,88,50,4,'#6cc3ff',2);s.fillStyle='#fff6';s.fillRect(X+14,B-88,30,6);Ln(40,98,30,116,o,3);Ln(60,98,70,116,o,3)}
+ if(k==='frame'){R(0,0,70,54,4,'#ffd84d');R(8,8,54,38,2,'#9fe3c8',2);s.fillStyle='#5cbf5a';s.beginPath();s.moveTo(X+10,B-10);s.lineTo(X+30,B-34);s.lineTo(X+46,B-18);s.lineTo(X+60,B-10);s.fill();C(48,34,5,'#fff6c9')}
+ if(k==='clock'){C(24,24,24,'#fffaf0');Ln(24,24,24,40,o,3);Ln(24,24,36,24,o,3);for(let i=0;i<12;i++){const a=i*TAU/12;circ(s,X+24+Math.cos(a)*18,B-24+Math.sin(a)*18,1.5,o,null)}}
+ if(k==='books'){R(0,0,90,120,4,'#9a6435');for(const y of[0,40,80]){R(4,y+4,82,4,1,'#c98d4f',2);const cs=['#ff7a59','#4fc3f7','#9ccc65','#ffd54f','#c58bff'];for(let i=0;i<5;i++)R(8+i*15,y+8,11,28-(i%2)*6,2,cs[(i+y/40)%5],2)}}
+ if(k==='fridge'){R(0,0,70,150,10,'#f4f8fb');Ln(0,100,70,100,o,3);Ln(58,110,58,135,o,4);Ln(58,60,58,85,o,4);C(20,125,6,'#ff7a59');C(35,128,5,'#ffd84d')}
+ if(k==='stove'){R(0,0,90,80,6,'#e0e6ec');R(6,10,78,44,4,'#3a2a4a',2);R(0,80,90,8,3,'#8a96a3',2);R(18,88,40,26,6,'#ff7a59');R(14,110,48,6,3,'#c0563c',2);for(let i=0;i<3;i++){s.globalAlpha=.4;circ(s,X+30+i*10,B-128-i*8,6,'#fff',null)}s.globalAlpha=1}
+ if(k==='table'){R(0,50,110,10,4,'#c98d4f');Ln(10,0,10,50,o,5);Ln(100,0,100,50,o,5);R(30,60,24,20,6,'#fff');R(64,60,30,10,5,'#ffb3cf',2)}
+ if(k==='bed'){R(0,0,150,40,8,'#a77fe0');R(0,40,150,22,10,'#ffffff');R(4,60,40,18,9,'#ffd0ec',2);R(50,40,100,26,10,'#7fd6c2');R(-8,0,14,90,6,'#7653b5');R(144,0,14,60,6,'#7653b5')}
+ if(k==='wardrobe'){R(0,0,100,170,8,'#b98450');Ln(50,10,50,165,o,3);C(42,90,4,'#ffd84d');C(58,90,4,'#ffd84d');R(-4,170,108,10,4,'#9a6435',2)}
+ if(k==='toys'){C(16,14,14,'#ff7a59');Ln(4,14,28,14,'#fff',3);R(36,0,30,30,4,'#4fc3f7');s.fillStyle=o;s.font='800 18px "Baloo 2"';s.fillText('A',X+45,B-8);C(82,10,10,'#ffd54f')}
+ if(k==='boxes'){R(0,0,60,50,3,'#d9a066');R(10,50,44,36,3,'#c48a4f');R(60,0,40,34,3,'#c48a4f');Ln(30,0,30,50,'#a87440',2);Ln(32,50,32,86,'#a87440',2)}
+ if(k==='trunk'){R(0,0,90,50,8,'#8a5a3a');s.beginPath();s.ellipse(X+45,B-50,45,16,0,PI,0);s.fillStyle='#a86b3c';s.fill();s.strokeStyle=o;s.lineWidth=3;s.stroke();R(38,30,14,14,3,'#ffd84d',2)}
+ if(k==='web'){s.strokeStyle='#ffffff55';s.lineWidth=1.5;for(let i=0;i<5;i++){s.beginPath();s.arc(X,B,15+i*12,0,PI/2);s.stroke()}for(let a=0;a<=4;a++){s.beginPath();s.moveTo(X,B);s.lineTo(X+Math.cos(a*PI/8)*70,B+Math.sin(a*PI/8)*70);s.stroke()}}
+ if(k==='chimney'){R(0,0,60,90,2,'#9a4a34');for(let y=10;y<90;y+=20)Ln(0,y,60,y,'#7a3424',2);R(-6,90,72,14,3,'#7a3424');for(let i=0;i<3;i++){s.globalAlpha=.25;circ(s,X+30+i*14,B-120-i*22,12+i*4,'#fff',null)}s.globalAlpha=1}
+ if(k==='antenna'){Ln(20,0,20,120,o,4);for(const[y,w]of[[110,30],[90,40],[70,50]])Ln(20-w/2,y,20+w/2,y,o,3);C(20,124,4,'#ff4f6b')}
+ if(k==='lights'){for(let i=0;i<8;i++){const x=i*30,y=Math.sin(i*1.3)*6;circ(s,X+x,B-y,5,['#ff7a59','#ffd54f','#9ccc65','#4fc3f7'][i%4],o,1.5)}}
+ if(k==='rug'){s.beginPath();s.ellipse(X+70,B-3,70,8,0,0,TAU);s.fillStyle='#ffb36b';s.fill();s.strokeStyle=o;s.lineWidth=2.5;s.stroke();s.beginPath();s.ellipse(X+70,B-3,48,5,0,0,TAU);s.strokeStyle='#e0559b';s.stroke()}
+ s.restore()}
 let ST=null;
 function buildStatic(){
  ST=document.createElement('canvas');ST.width=LV.W*T;ST.height=LV.H*T;const s=ST.getContext('2d'),th=THEMES[LV.theme];
  const solid=(x,y)=>tile(x,y)==='#';
+ for(const d of LV.decor)decor(s,d[0],d[1]*T,(d[2]+1)*T);
  for(let y=0;y<LV.H;y++)for(let x=0;x<LV.W;x++){const c=LV.g[y][x],X=x*T,Y=y*T;
   if(c==='#'){s.fillStyle=th.fill;s.fillRect(X,Y,T,T);
    if(LV.theme==='roof'){s.fillStyle=th.dark;for(let k=0;k<2;k++){s.beginPath();s.arc(X+10+k*20,Y+(y%2?28:22),10,0,PI);s.fill()}}
@@ -442,6 +485,9 @@ function drawBg(){
   for(let i=0;i<12;i++){const x=i*520-cx*p,y=180+oy*.2;if(x<-300||x>W+100)continue;rr(g,x+60,y,180,140,10,'#9fd8ff',OL,4);line(g,x+150,y,x+150,y+140,OL,4);line(g,x+60,y+70,x+240,y+70,OL,4);rr(g,x+330,y+20,90,70,6,'#ffb3cf',OL,4);circ(g,x+375,y+55,16,'#fff7',null)}}
  if(LV.theme==='kitchen'){g.strokeStyle=th.bg2;g.lineWidth=2;for(let x=ox-160;x<W+160;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=(oy%40);y<H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
   for(let i=0;i<12;i++){const x=i*480-cx*p,y=120+oy*.2;if(x<-300||x>W+100)continue;rr(g,x+40,y,260,110,8,'#ffffffcc',OL,3);line(g,x+170,y,x+170,y+110,OL,3);circ(g,x+150,y+55,5,OL,null);circ(g,x+190,y+55,5,OL,null);rr(g,x+340,y+40,60,90,8,'#ff9f6b',OL,3)}}
+ if(LV.theme==='attic'){g.fillStyle=th.bg2;for(let y=(oy%60+60)%60-60;y<H;y+=60)g.fillRect(0,y,W,4);
+  for(let i=0;i<10;i++){const x=i*640-cx*p,y=140+oy*.2;if(x<-300||x>W+100)continue;circ(g,x+200,y+40,70,'#2a3d6e',OL,5);circ(g,x+220,y+20,10,'#fff6c9',null);line(g,x+130,y+40,x+270,y+40,OL,4);line(g,x+200,y-30,x+200,y+110,OL,4);
+   g.strokeStyle='#ffffff40';g.lineWidth=1.5;for(let k=0;k<5;k++){g.beginPath();g.arc(x+460,y-140,20+k*14,PI*.5,PI);g.stroke()}}}
  if(LV.theme==='bedroom'){for(let i=0;i<60;i++){const x=((i*131)%1600-cx*p%1600+1600)%1600-100,y=(i*89)%700+oy*.2;g.fillStyle='#fff';g.font='18px sans-serif';g.globalAlpha=.6;g.fillText(i%3?'★':'☾',x,y)}g.globalAlpha=1;
   for(let i=0;i<10;i++){const x=i*600-cx*p,y=200+oy*.2;if(x<-300||x>W+100)continue;circ(g,x+120,y+20,60,'#ffe9a8',OL,4);line(g,x+120,y-40,x+120,y-120,OL,3);rr(g,x+300,y+60,180,120,14,'#ffb3cf',OL,4)}}
 }
@@ -517,7 +563,7 @@ function drawWorld(){
   if(p.heavy){rr(g,p.x-2,p.y+T-(on?6:12),T+4,on?6:12,4,col,OL,3);if(!on){g.font='800 11px "Baloo 2"';g.textAlign='center';g.fillStyle=OL;g.fillText('TO',p.x+T/2,p.y+T-2);g.textAlign='start'}}
   else rr(g,p.x+3,p.y+T-(on?5:10),T-6,on?5:10,4,col,OL,2.5)}
  // doors & bridges
- for(const k in LV.doors){const o=S.open[k]||0,col=PCOL[LV.links[k][0]]||'#ffd84d',ts=LV.doors[k];
+ for(const k in LV.doors){const o=S.open[k]||0,lk=LV.links[k].replace('&',''),col=PCOL[lk[0]]||'#ffd84d',ts=LV.doors[k],both=LV.links[k][0]==='&';
   if(isBridge(k)){for(const tl of ts){const X=tl.x*T,Y=tl.y*T;
     if(o<.02){g.save();g.globalAlpha=.35;g.setLineDash([5,5]);rr(g,X+2,Y+2,T-4,12,4,null,col,2);g.restore();continue}
     g.save();g.globalAlpha=Math.min(1,o*1.3);const w=T*o;rr(g,X+(T-w)/2,Y,w,14,4,col,OL,2.5);line(g,X+(T-w)/2+6,Y+7,X+(T+w)/2-6,Y+7,'#0002',2);g.restore()}
@@ -525,7 +571,15 @@ function drawWorld(){
   const byX={};for(const tl of ts)(byX[tl.x]=byX[tl.x]||[]).push(tl.y);
   for(const xs in byX){const ys=byX[xs],top=Math.min(...ys),bot=Math.max(...ys),x=xs*T,hgt=(bot-top+1)*T,hh=hgt*(1-o);
    if(hh>2){g.save();g.beginPath();g.rect(x,top*T,T,hgt);g.clip();rr(g,x+4,top*T,T-8,hh,4,col,OL,3);for(let yy=top*T+16;yy<top*T+hh-8;yy+=26)line(g,x+10,yy,x+T-10,yy,'#0003',3);circ(g,x+T/2,top*T+hh-18,6,'#fff',OL,2);
-    if(LV.links[k].length>1){const c2=PCOL[LV.links[k][1]];circ(g,x+T/2,top*T+hh-38,5,c2,OL,2)}g.restore()}}}
+    if(lk.length>1){const c2=PCOL[lk[1]];circ(g,x+T/2,top*T+hh-38,5,c2,OL,2)}if(both&&hh>50){g.font='15px sans-serif';g.textAlign='center';g.fillText('👥',x+T/2,top*T+hh-34);g.textAlign='start'}g.restore()}}}
+  // timers
+ for(const p of LV.plates){const tm=LV.timers[p.d];if(!tm)continue;const cx=p.x+T/2,cy=p.y+T-30;
+  circ(g,cx,cy,11,'#fff',OL,2);g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,9,-PI/2,-PI/2+TAU*(p.hold>0&&!p.raw?p.hold/tm:p.raw?1:0));g.closePath();g.fillStyle=PCOL[p.d];g.fill();
+  if(p.hold>0&&!p.raw){g.font='800 16px "Baloo 2"';g.textAlign='center';g.lineWidth=3;g.strokeStyle=OL;g.strokeText(Math.ceil(p.hold),cx,cy-16);g.fillStyle='#fff';g.fillText(Math.ceil(p.hold),cx,cy-16);g.textAlign='start'}
+  else{g.font='11px sans-serif';g.textAlign='center';g.fillStyle=OL;g.fillText('⏱',cx,cy+4);g.textAlign='start'}}
+ // robots
+ for(const b of S.bots){g.save();g.translate(b.x,b.y);ell(g,0,-3,BOTW/2+2,5,'#0002',null);rr(g,-BOTW/2,-BOTH,BOTW,BOTH-2,10,'#cfd6de',OL,2.5);rr(g,-BOTW/2+4,-BOTH-4,BOTW-8,8,4,'#8a96a3',OL,2);
+  circ(g,b.dir*9,-BOTH+6,3,(perfT*4%1<.5)?'#ff4f6b':'#ffb3c0',null);g.save();g.translate(b.dir*(BOTW/2-2),-4);g.rotate(perfT*14);for(let k=0;k<3;k++){g.rotate(TAU/3);line(g,0,0,7,0,'#5c6670',2)}g.restore();g.restore()}
  // springs
  for(let y=0;y<LV.H;y++)for(let x=0;x<LV.W;x++)if(LV.g[y][x]==='S'){const X=x*T,Y=y*T;for(let k=0;k<3;k++)line(g,X+8+k*12,Y+T,X+8+k*12,Y+24,'#888',3);rr(g,X+1,Y+12,T-2,14,7,'#ff8cc6',OL,2.5);circ(g,X+12,Y+18,2,'#fff',null);circ(g,X+28,Y+18,2,'#fff',null)}
  // hazards
@@ -575,6 +629,7 @@ function render(dt){
  for(const p of pops){g.globalAlpha=Math.max(0,1-p.t/1.4);g.lineWidth=4;g.strokeStyle=OL;g.strokeText(p.s,p.x,p.y-p.t*40);g.fillStyle='#fff';g.fillText(p.s,p.x,p.y-p.t*40)}
  g.globalAlpha=1;g.textAlign='start';
  g.restore();
+ if(LV.theme==='attic'){const gr=g.createRadialGradient(W/2,H/2,240,W/2,H/2,860);gr.addColorStop(0,'#0000');gr.addColorStop(1,'#0009');g.fillStyle=gr;g.fillRect(0,0,W,H)}
  hud();
  if(S.dead>0){g.fillStyle=`rgba(45,27,51,${clamp(1-S.dead/.9,0,1)*.6})`;g.fillRect(0,0,W,H)}
  if(st==='end')drawEnding();
@@ -681,16 +736,17 @@ function netTick(now){
  }}
 function snap(){return{lv:LI,t:+S.t.toFixed(1),f:S.falls,d:+S.dead.toFixed(2),cl:S.clear,cp:S.cp,fi:S.fish.join(''),o:Object.fromEntries(Object.entries(S.open).map(([k,v])=>[k,+v.toFixed(2)])),
  c:S.cats.map(c=>[Math.round(c.x),Math.round(c.y),Math.round(c.vx),Math.round(c.vy),c.face,(c.on?1:0)|(c.climb?2:0)|(c.stand===1?4:0)|(c.push?8:0)|(c.pushH?16:0),c.em,+c.emT.toFixed(1),+c.squash.toFixed(2),+c.act.toFixed(2)]),
- b:S.boxes.map(b=>[Math.round(b.x),Math.round(b.y),b.lock?1:0]),fx:S.fx,pl:LV.plates.map(p=>p.on?1:0).join(''),st:stat}}
+ b:S.boxes.map(b=>[Math.round(b.x),Math.round(b.y),b.lock?1:0]),r:S.bots.map(b=>[Math.round(b.x),Math.round(b.y),b.dir]),ph:LV.plates.map(p=>[p.raw?1:0,+p.hold.toFixed(1)]),fx:S.fx,pl:LV.plates.map(p=>p.on?1:0).join(''),st:stat}}
 function applySnap(s){if(s.lv!==LI)return;
  S.t=s.t;S.falls=s.f;S.dead=s.d;S.cp=s.cp;S.fish=s.fi.split('').map(Number);Object.assign(S.open,s.o);
  s.c.forEach((a,k)=>{const c=S.cats[k];c.tx=a[0];c.ty=a[1];if(c.x===0&&c.y===0||Math.hypot(c.x-a[0],c.y-a[1])>200){c.x=a[0];c.y=a[1]}c.vx=a[2];c.vy=a[3];c.face=a[4];c.on=!!(a[5]&1);c.climb=!!(a[5]&2);c.stand=a[5]&4?1:-1;c.push=!!(a[5]&8);c.pushH=!!(a[5]&16);if(a[6]!==c.em||a[7]>c.emT+.3){c.em=a[6];c.emT=a[7]}c.squash=a[8];c.act=a[9]});
  s.b.forEach((a,k)=>{const b=S.boxes[k];if(b){b.tx=a[0];b.ty=a[1];b.lock=a[2]}});
- LV.plates.forEach((p,k)=>p.on=s.pl[k]==='1');
+ LV.plates.forEach((p,k)=>{p.on=s.pl[k]==='1';if(s.ph&&s.ph[k]){p.raw=!!s.ph[k][0];p.hold=s.ph[k][1]}});
+ if(s.r)s.r.forEach((a,k)=>{const b=S.bots[k];if(b){b.tx=a[0];b.ty=a[1];b.dir=a[2]}});
  if(s.st)stat=s.st;
  for(const f of s.fx)if(f[0]>fxSeen){fxSeen=f[0];playFx(f[1],f[2],f[3])}}
 function guestSmooth(dt){const k=Math.min(1,dt*18);for(const c of S.cats){if(c.tx===undefined)continue;c.x+=(c.tx-c.x)*k;c.y+=(c.ty-c.y)*k;if(c.on)c.ph+=Math.abs(c.vx)*dt*.06;if(c.emT>0)c.emT-=dt}
- for(const b of S.boxes)if(b.tx!==undefined){b.x+=(b.tx-b.x)*k;b.y+=(b.ty-b.y)*k}}
+ for(const b of [...S.boxes,...S.bots])if(b.tx!==undefined){b.x+=(b.tx-b.x)*k;b.y+=(b.ty-b.y)*k}}
 function guestInput(){const p=lastGuest&&lastGuest.in;const o={l:0,r:0,j:0,jp:0,ap:0};if(!p)return o;
  o.l=p.l;o.r=p.r;o.j=p.j;if(p.jc>gSeen.jc)o.jp=1;gSeen.jc=p.jc;if(p.ac>gSeen.ac)o.ap=1;gSeen.ac=p.ac;
  if(p.ec)for(let k=1;k<=3;k++){if(p.ec[k]>gSeen.ec[k]){const c=S.cats[1];c.em=k;c.emT=2.2;sfx('emo')}gSeen.ec[k]=p.ec[k]}
