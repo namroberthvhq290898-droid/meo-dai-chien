@@ -6,4 +6,4 @@ Mở trên điện thoại rồi chọn "Thêm vào màn hình chính" để cà
 
 ## Mèo Tìm Đường (`tim-duong/`)
 
-Game giải đố cho hai người chơi online: đường ống từ bể cá về nhà mèo đang thiếu khớp. Hai bé mèo đi khắp phòng nhặt các khớp ống, bê về lắp vào đúng ô, theo đúng thứ tự 1, 2, 3… và đúng hình thì mới qua màn. Chủ phòng là đội hồng, người vào sau là đội xanh: khớp viền hồng chỉ mèo hồng bê được, viền xanh chỉ mèo xanh, viền vàng ai cũng bê được. Hai người dùng chung số bước đi, hết bước là phải chơi lại. 8 màn, có đồ đạc chắn đường và khớp thừa để đánh lừa. Có chế độ chơi thử một mình.
+Game đua hai người chơi online (hoặc đấu với máy): bể cá ở giữa có hai đường ống, một về ao của mèo hồng, một về ao của mèo xanh, ống nào cũng đang thiếu khớp. Hai bé chạy tự do bằng cần gạt, nhặt khớp, bê về lắp vào ống của mình theo đúng thứ tự 1, 2, 3… và đúng hình. Khớp nằm đâu ai nhặt trước thì được, đứng sát đối thủ đang bê khớp thì bấm Cướp để giật lấy. Ao ai đầy cá trước thì thắng ván, có tỉ số qua các ván. 8 bản đồ đối xứng.

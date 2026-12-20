@@ -1,11 +1,11 @@
 {
   "name": "Mèo Tìm Đường",
   "short_name": "Mèo Tìm Đường",
-  "description": "Game giải đố 2 người: hai bé mèo bê khớp ống về lắp đúng thứ tự để dẫn cá về nhà",
+  "description": "Game đua 2 người: hai bé mèo giành khớp, lắp ống dẫn cá về ao của mình",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
-  "orientation": "any",
+  "orientation": "landscape",
   "background_color": "#2d1b33",
   "theme_color": "#2d1b33",
   "icons": [
