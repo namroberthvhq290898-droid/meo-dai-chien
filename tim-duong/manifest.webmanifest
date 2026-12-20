@@ -1,7 +1,7 @@
 {
   "name": "Mèo Tìm Đường",
   "short_name": "Mèo Tìm Đường",
-  "description": "Game giải đố 2 người: cùng xoay các ô đường để dẫn hai bé mèo về nhà",
+  "description": "Game giải đố 2 người: hai bé mèo bê khớp ống về lắp đúng thứ tự để dẫn cá về nhà",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
