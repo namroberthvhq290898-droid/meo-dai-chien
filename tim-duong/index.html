@@ -247,7 +247,7 @@ function findPath(R,st,go,ok,minLen,maxLen){
 function bfsDist(C,R,wall,i0){const d=Array(C*R).fill(-1),q=[i0];d[i0]=0;
  while(q.length){const i=q.shift(),x=i%C,y=(i/C)|0;for(let k=0;k<4;k++){const nx=x+DX[k],ny=y+DY[k];if(nx<0||ny<0||nx>=C||ny>=R)continue;const j=ny*C+nx;if(wall[j]||d[j]>=0)continue;d[j]=d[i]+1;q.push(j)}}return d}
 
-function genLevel(li){
+function genLevel(li,rs){
  const L=LEVELS[li],hw=L.hw,C=hw*2,R=L.R;
  for(let tries=0;tries<600;tries++){
   const Rn=rng(L.seed*7919+tries*104729);
@@ -267,28 +267,30 @@ function genLevel(li){
   for(;placed<L.walls&&fi<free.length;fi++){const i=free[fi];if(i%C===hw-1||i===catCell)continue;
    wall[i]=1;wall[mir(i)]=1;const d=bfsDist(C,R,wall,catCell);
    if(d.some((v,k)=>v<0&&!wall[k])){wall[i]=0;wall[mir(i)]=0;continue}placed++}
-  const rest=free.filter(i=>!wall[i]&&i!==catCell);
+  const startCells=[catCell,mir(catCell)];
+  const Rp=rng((rs||1)*2654435761+li);
+  const rest=[];for(let i=0;i<N;i++)if(!wall[i]&&slotAt[i]<0&&!startCells.includes(i))rest.push(i);
+  for(let i=rest.length-1;i>0;i--){const j=Math.floor(Rp()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
   const filled=Array(path.length).fill(0);let pc=0;
   while(pc<L.pre){const j=1+Math.floor(Rn()*(path.length-2));if(!filled[j]){filled[j]=1;pc++}}
   const need=path.map((c,j)=>j).filter(j=>!filled[j]);
-  if(rest.length<need.length+L.decoy)continue;
-  const pieces=[];
-  for(const j of need){const i=rest.pop();pieces.push({m:slots[0][j].m,x:i%C+.5,y:((i/C)|0)+.5})}
-  for(let k=0;k<L.decoy;k++){const i=rest.pop();pieces.push({m:SHAPES[Math.floor(Rn()*6)],x:i%C+.5,y:((i/C)|0)+.5})}
-  const all=[];for(const p of pieces){all.push(p);all.push({m:mirM(p.m),x:C-p.x,y:p.y})}
+  if(rest.length<need.length*2+L.decoy*2)continue;
+  const shapes=[];for(const j of need){shapes.push(slots[0][j].m);shapes.push(slots[1][j].m)}
+  for(let k=0;k<L.decoy*2;k++)shapes.push(SHAPES[Math.floor(Rp()*6)]);
+  const all=shapes.map(m=>{const i=rest.pop();return{m,x:i%C+.5,y:((i/C)|0)+.5}});
   const fur=wall.map((w,i)=>w?FURN[Math.floor((i%C<hw?i:mir(i))*7.3+L.seed)%FURN.length]:'');
   return{li,C,R,hw,wall,fur,slots,slotAt,slotTeam,filled,pieces:all,starts:[{x:hw-.5,y:R-.5},{x:hw+.5,y:R-.5}],src:[st,{x:C-1-st.x,y:0,d:0}],pond:[go,{x:C-1-go.x,y:go.y,d:mirD(go.d)}]}}
  throw new Error('gen fail '+li)}
 
 /* ---------- state ---------- */
-let LV=null,LI=0,fill=[[],[]],cats=[],pcs=[],winner=-1,score=[0,0],roundN=0;
+let RS=1,LV=null,LI=0,fill=[[],[]],cats=[],pcs=[],winner=-1,score=[0,0],roundN=0;
 let parts=[],says=[{t:0,s:''},{t:0,s:''}],flowT=-1;
 let emo=[{k:0,t:0},{k:0,t:0}];
 const TEAM=['#ff6fae','#3aa0ff'],TEAMD=['#c4457f','#2a78c0'],TEAML=['#ffe4f0','#e0f0ff'],TEAMN=['hồng','xanh'];
 const EMO=[null,'💕','😜','🥺'];
 const MSG=['Lắp ô số {n} trước đã!','Không khớp hình rồi!','Đây là ống của bạn kia!','Không có khớp ở gần.','Cướp được rồi! 😼','Bị cướp mất khớp! 😾','Chờ chút mới cướp tiếp được.'];
 const SPEED=3.4,CR=.27;
-function loadLevel(i){LI=i;LV=genLevel(i);fill=[LV.filled.slice(),LV.filled.slice()];winner=-1;
+function loadLevel(i,rs){LI=i;RS=rs||Math.floor(Math.random()*1e9)+1;LV=genLevel(i,RS);fill=[LV.filled.slice(),LV.filled.slice()];winner=-1;
  cats=LV.starts.map((s,k)=>({x:s.x,y:s.y,vx:s.x,vy:s.y,ix:0,iy:0,c:-1,f:k?-1:1,ph:0,stun:0,cd:0,mv:0}));
  pcs=LV.pieces.map(p=>({m:p.m,x:p.x,y:p.y,vx:p.x,vy:p.y,s:0}));
  parts=[];flowT=-1;says=[{t:0,s:''},{t:0,s:''}];bot=null}
@@ -386,7 +388,7 @@ function botThink(dt){const c=cats[1];if(!bot)bot={t:0,tgt:-1};bot.t-=dt;
   if(best%C!==x&&Math.abs(c.y-(y+.5))>.08)ty=y+.5;if(((best/C)|0)!==y&&Math.abs(c.x-(x+.5))>.08)tx=x+.5}
  const vx=tx-c.x,vy=ty-c.y,m=Math.hypot(vx,vy);if(m<.05){c.ix=c.iy=0;return}c.ix=vx/m*speedMul;c.iy=vy/m*speedMul}
 
-function snap(){return{lv:LI,c:cats.map(c=>[+c.x.toFixed(2),+c.y.toFixed(2),c.f,c.c,c.stun>0?1:0,c.mv]),p:pcs.map(p=>[+p.x.toFixed(2),+p.y.toFixed(2),p.s]),f:fill.map(f=>f.join('')),w:winner,sc:score,ev:EV,rn:roundN}}
+function snap(){return{lv:LI,rs:RS,c:cats.map(c=>[+c.x.toFixed(2),+c.y.toFixed(2),c.f,c.c,c.stun>0?1:0,c.mv]),p:pcs.map(p=>[+p.x.toFixed(2),+p.y.toFixed(2),p.s]),f:fill.map(f=>f.join('')),w:winner,sc:score,ev:EV,rn:roundN}}
 function netTick(now){
  if(!NET)return;
  const pp=peerP();$('netw').style.display=(['play','walk'].includes(st)&&!pp)?'block':'none';
@@ -404,7 +406,7 @@ function netTick(now){
   if(pp&&pp.lob){const L=pp.lob;PICK[0]=L.picks[0];NAMES[0]=L.names[0]||'';if(PICK[1]===PICK[0])PICK[1]=null;
    const s=pp.s;
    if(s&&L.st!=='lobby'){
-    if(!LV||LI!==s.lv||roundN!==s.rn){loadLevel(s.lv);roundN=s.rn}
+    if(!LV||LI!==s.lv||roundN!==s.rn||RS!==s.rs){loadLevel(s.lv,s.rs);roundN=s.rn}
     s.c.forEach((a,k)=>{const c=cats[k];c.x=a[0];c.y=a[1];c.f=a[2];c.c=a[3];c.stun=a[4]?.5:0;c.mv=a[5];if(Math.hypot(c.vx-c.x,c.vy-c.y)>2){c.vx=c.x;c.vy=c.y}});
     s.p.forEach((a,k)=>{const p=pcs[k];if(p){p.x=a[0];p.y=a[1];p.s=a[2]}});
     fill=s.f.map(f=>f.split('').map(Number));winner=s.w;score=s.sc;
@@ -653,7 +655,7 @@ function pauseMenu(){if(st!=='play')return;const host=mode!=='guest';
  if(host){$('rs').addEventListener('click',()=>{roundN++;startLevel(LI)});$('lb').addEventListener('click',toLobby)}}
 function helpHtml(){return `<div class="help"><b>Cách chơi:</b> bể cá ở giữa có hai đường ống, một về ao của mèo hồng, một về ao của mèo xanh. Ống nào cũng đang thiếu khớp. Hai bé chạy đi nhặt khớp, bê về lắp vào ống của mình. Ao ai đầy cá trước thì người đó thắng ván.<br>
  <b>Đúng thứ tự, đúng hình:</b> phải lắp ô số 1 trước rồi mới tới số 2, 3… Khớp phải giống hình vẽ mờ trên ô. Khớp hợp với ô bạn đang cần sẽ nhấp nháy viền màu của bạn.<br>
- <b>Giành và cướp:</b> khớp nằm ở đâu ai nhặt trước thì được, kể cả khớp bên phía bạn kia. Đứng sát bạn kia đang bê khớp rồi bấm <b>Cướp</b> để giật lấy (mỗi lần cướp phải chờ 3 giây mới cướp tiếp). Bê nhầm thì bấm <b>Đặt</b> để bỏ xuống.<br>
+ <b>Giành và cướp:</b> khớp ống rải ngẫu nhiên khắp bản đồ, mỗi ván một kiểu. Hai bé cùng đi tìm, khớp nào ai nhặt trước thì được. Đứng sát bạn kia đang bê khớp rồi bấm <b>Cướp</b> để giật lấy (mỗi lần cướp phải chờ 3 giây mới cướp tiếp). Bê nhầm thì bấm <b>Đặt</b> để bỏ xuống.<br>
  <span class="small">Điều khiển: cần gạt bên trái để chạy, nút tròn bên phải để Nhặt/Lắp/Cướp/Đặt. Bàn phím: mũi tên hoặc WASD, <kbd>Space</kbd>, <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> biểu cảm.</span></div>`}
 /* ---------- overlays ---------- */
 function rosterHtml(){const grp=s=>CATS.filter(c=>c.side===s).map(c=>`<button class="cp" type="button" data-c="${c.id}"><canvas width="104" height="104"></canvas><span>${c.name}</span></button>`).join('');
